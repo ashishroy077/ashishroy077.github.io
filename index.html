@@ -376,6 +376,14 @@
               </button>
               <button
                 type="button"
+                onclick="runTerminalCmd('directsync')"
+                data-cmd="directsync"
+                class="term-tab px-2.5 py-1 rounded-lg font-mono text-xs transition-all text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800/70"
+              >
+                $ gh --directsync
+              </button>
+              <button
+                type="button"
                 onclick="runTerminalCmd('mcp')"
                 data-cmd="mcp"
                 class="term-tab px-2.5 py-1 rounded-lg font-mono text-xs transition-all text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800/70"
@@ -392,11 +400,11 @@
               </button>
               <button
                 type="button"
-                onclick="runTerminalCmd('status')"
-                data-cmd="status"
+                onclick="runTerminalCmd('principles')"
+                data-cmd="principles"
                 class="term-tab px-2.5 py-1 rounded-lg font-mono text-xs transition-all text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800/70"
               >
-                $ status --nodes
+                $ cat principles.md
               </button>
             </div>
 
@@ -695,15 +703,119 @@
 
         <!-- Bento Grid of Project Cards -->
         <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Card 1 (Flagship Open Source): mcp-kusto -->
+          <!-- Card 1 (Premier Flagship Release): DirectSync -->
+          <article
+            data-category="desktop"
+            class="project-card md:col-span-2 lg:col-span-3 group rounded-2xl border border-crimson-600/50 bg-white dark:bg-studioCardDark p-6 sm:p-8 flex flex-col justify-between hover:border-crimson-600 transition-all shadow-md reveal"
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-crimson-600 text-white uppercase tracking-wider font-semibold">
+                    FLAGSHIP RELEASE • v0.2.0
+                  </span>
+                  <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider font-medium">
+                    Desktop // Tauri &amp; Rust Native Sync Engine
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a
+                    href="https://github.com/ashishroy077/DirectSync"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View ashishroy077/DirectSync on GitHub"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300 hover:border-crimson-600 hover:text-crimson-600 transition-colors"
+                  >
+                    <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                    <span>ashishroy077/DirectSync</span>
+                  </a>
+                  <button
+                    type="button"
+                    onclick="openProjectModal('directsync')"
+                    class="p-2 rounded-xl border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 group-hover:text-crimson-600 group-hover:border-crimson-600/50 transition-colors"
+                    aria-label="Inspect DirectSync Architecture"
+                  >
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-6">
+                <div class="lg:col-span-7 space-y-3">
+                  <h3 class="font-display font-bold text-2xl sm:text-3xl text-zinc-950 dark:text-white">
+                    DirectSync — Zero-Cloud iPhone-to-PC Photo &amp; Video Backup Engine
+                  </h3>
+
+                  <p class="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    Cross-platform desktop application built with <span class="text-zinc-900 dark:text-zinc-100 font-medium">Tauri &amp; Rust</span> (`apps/desktop/src-tauri`) for high-speed incremental iPhone-to-PC media synchronization over USB/AFC. Eliminates cloud storage bottlenecks with SHA-256 content-addressable deduplication, streaming EXIF/HEIC/MOV metadata preservation, and crash-safe SQLite checkpointing.
+                  </p>
+                </div>
+
+                <!-- Architectural Pipeline Preview Banner -->
+                <div class="lg:col-span-5 rounded-xl border border-studioBorderLight dark:border-studioBorderDark bg-zinc-50/90 dark:bg-zinc-950/80 p-4 font-mono text-xs">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-zinc-500 pb-2 mb-2.5 border-b border-studioBorderLight dark:border-studioBorderDark">
+                    <span>PIPELINE TELEMETRY</span>
+                    <span class="text-emerald-600 dark:text-emerald-400">WIN X64 NSIS • READY</span>
+                  </div>
+                  <div class="space-y-1.5 text-zinc-800 dark:text-zinc-200 leading-relaxed">
+                    <div><span class="text-crimson-600">01</span> iOS USB/AFC ──▶ Chunked Rust Stream</div>
+                    <div><span class="text-crimson-600">02</span> SHA-256 Hash ──▶ SQLite Manifest Dedup</div>
+                    <div><span class="text-crimson-600">03</span> Atomic Write ──▶ <span class="text-zinc-500">YYYY/MM/EXIF</span> Archive</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-studioBorderLight/80 dark:border-studioBorderDark/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-crimson-600/10 text-crimson-600 font-medium">
+                  Tauri v2 &amp; Rust
+                </span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
+                  SHA-256 Deduplication
+                </span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
+                  USB / AFC Streaming
+                </span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
+                  SQLite Checkpointing
+                </span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
+                  Zero-Cloud
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a
+                  href="https://github.com/ashishroy077/DirectSync/releases/download/v0.2.0/DirectSync_0.2.0_x64-setup.exe"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-mono text-xs bg-crimson-600 hover:bg-crimson-700 text-white font-medium shadow-sm shadow-crimson-600/20 transition-all"
+                >
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Download Installer (v0.2.0)</span>
+                </a>
+                <button
+                  type="button"
+                  onclick="openProjectModal('directsync')"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-xs border border-studioBorderLight dark:border-studioBorderDark text-zinc-800 dark:text-zinc-200 hover:border-crimson-600 hover:text-crimson-600 transition-colors font-medium"
+                >
+                  <span>Inspect Architecture</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 (Featured Open Source): mcp-kusto -->
           <article
             data-category="mcp"
-            class="project-card lg:col-span-2 group rounded-2xl border border-crimson-600/40 bg-white dark:bg-studioCardDark p-6 sm:p-7 flex flex-col justify-between hover:border-crimson-600 transition-all shadow-sm reveal"
+            class="project-card group rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark p-6 flex flex-col justify-between hover:border-crimson-600/60 transition-all shadow-sm reveal"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider font-semibold">
-                  Flagship Open Source // MCP Server
+                  Open Source // MCP Server
                 </span>
                 <div class="flex items-center gap-2">
                   <a
@@ -711,10 +823,10 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     title="View ashishroy077/mcp-kusto on GitHub"
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[11px] border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300 hover:border-crimson-600 hover:text-crimson-600 transition-colors"
+                    class="inline-flex items-center gap-1 px-2 py-1 rounded-lg font-mono text-[11px] border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300 hover:border-crimson-600 hover:text-crimson-600 transition-colors"
                   >
-                    <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                    <span>ashishroy077/mcp-kusto</span>
+                    <i data-lucide="github" class="w-3 h-3"></i>
+                    <span>Repo</span>
                   </a>
                   <button
                     type="button"
@@ -727,28 +839,25 @@
                 </div>
               </div>
 
-              <h3 class="font-display font-bold text-2xl text-zinc-950 dark:text-white mb-2.5">
-                mcp-kusto — Model Context Protocol Server for Azure Data Explorer
+              <h3 class="font-display font-bold text-xl text-zinc-950 dark:text-white mb-2.5">
+                mcp-kusto — MCP Server for Azure Data Explorer
               </h3>
 
               <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
-                Open-source MCP server bridging LLM agents (Claude Desktop, Cursor, OpenCode) directly with Azure Data Explorer (Kusto). Exposes structured JSON-RPC tools for cluster discovery, schema inspection, and safe KQL query execution against live production telemetry.
+                Open-source Model Context Protocol server bridging LLM agents (Claude Desktop, Cursor, OpenCode) with Azure Data Explorer (Kusto) for schema discovery and safe KQL execution.
               </p>
             </div>
 
             <div class="space-y-4">
               <div class="flex flex-wrap gap-1.5">
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-crimson-600/10 text-crimson-600 font-medium">
-                  Model Context Protocol
+                  MCP Protocol
                 </span>
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
                   Azure Kusto / KQL
                 </span>
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
                   Python
-                </span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
-                  JSON-RPC
                 </span>
               </div>
 
@@ -767,115 +876,14 @@
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-1 font-mono text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
                 >
-                  <span>Source Code</span>
+                  <span>Source</span>
                   <i data-lucide="external-link" class="w-3 h-3"></i>
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- Card 2: High-Throughput Distributed Rate Limiter & Cache Shield -->
-          <article
-            data-category="distributed"
-            class="project-card group rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark p-6 flex flex-col justify-between hover:border-crimson-600/60 transition-all shadow-sm reveal"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider">
-                  Backend // Control Plane
-                </span>
-                <button
-                  type="button"
-                  onclick="openProjectModal('ratelimiter')"
-                  class="p-2 rounded-xl border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 group-hover:text-crimson-600 group-hover:border-crimson-600/50 transition-colors"
-                  aria-label="Inspect Rate Limiter Architecture"
-                >
-                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                </button>
-              </div>
-
-              <h3 class="font-display font-bold text-xl text-zinc-950 dark:text-white mb-2.5">
-                Distributed Rate Limiter &amp; Cache Shield
-              </h3>
-
-              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
-                Fault-tolerant edge admission layer enforcing per-tenant SLAs with atomic Redis Lua token buckets and singleflight request coalescing to prevent cache stampedes.
-              </p>
-            </div>
-
-            <div class="space-y-4">
-              <div class="flex flex-wrap gap-1.5">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
-                  Go / Java
-                </span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
-                  Redis Lua
-                </span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
-                  Singleflight
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onclick="openProjectModal('ratelimiter')"
-                class="inline-flex items-center gap-1.5 font-mono text-xs text-crimson-600 hover:underline font-medium"
-              >
-                <span>Inspect Architecture</span>
-                <span>→</span>
-              </button>
-            </div>
-          </article>
-
-          <!-- Card 3: InfiniBand Cluster Telemetry & Health Monitor -->
-          <article
-            data-category="infrastructure"
-            class="project-card group rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark p-6 flex flex-col justify-between hover:border-crimson-600/60 transition-all shadow-sm reveal"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider">
-                  Infrastructure // HPC &amp; AI
-                </span>
-                <button
-                  type="button"
-                  onclick="openProjectModal('telemetry')"
-                  class="p-2 rounded-xl border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 group-hover:text-crimson-600 group-hover:border-crimson-600/50 transition-colors"
-                  aria-label="Inspect InfiniBand Telemetry Architecture"
-                >
-                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                </button>
-              </div>
-
-              <h3 class="font-display font-bold text-xl text-zinc-950 dark:text-white mb-2.5">
-                InfiniBand Cluster Telemetry &amp; Health Monitor
-              </h3>
-
-              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
-                Low-overhead host diagnostics daemon auditing RDMA link counters, switch port errors, and fabric topology anomalies across multi-rack GPU training clusters.
-              </p>
-            </div>
-
-            <div class="space-y-4">
-              <div class="flex flex-wrap gap-1.5">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
-                  InfiniBand
-                </span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
-                  C++ / Python
-                </span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
-                  RDMA
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onclick="openProjectModal('telemetry')"
-                class="inline-flex items-center gap-1.5 font-mono text-xs text-crimson-600 hover:underline font-medium"
-              >
-                <span>Inspect Fabric Diagnostics</span>
-                <span>→</span>
+          <!-- Card 3: High-Throughput Distributed Rate Limiter & Cache Shield -->
               </button>
             </div>
           </article>
@@ -933,54 +941,54 @@
             </div>
           </article>
 
-          <!-- Card 5: DirectSync -->
+          <!-- Card 5: Distributed Systems Architecture Handbook -->
           <article
-            data-category="desktop"
+            data-category="distributed"
             class="project-card group rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark p-6 flex flex-col justify-between hover:border-crimson-600/60 transition-all shadow-sm reveal"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider">
-                  Desktop // Zero-Cloud Utility
+                  Reference // Systems Design
                 </span>
                 <button
                   type="button"
-                  onclick="openProjectModal('directsync')"
+                  onclick="openProjectModal('handbook')"
                   class="p-2 rounded-xl border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 group-hover:text-crimson-600 group-hover:border-crimson-600/50 transition-colors"
-                  aria-label="Inspect DirectSync Architecture"
+                  aria-label="Inspect Distributed Systems Handbook"
                 >
                   <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                 </button>
               </div>
 
               <h3 class="font-display font-bold text-xl text-zinc-950 dark:text-white mb-2.5">
-                DirectSync
+                Distributed Systems Architecture Handbook
               </h3>
 
               <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
-                High-speed native desktop synchronization engine for transferring full-resolution iPhone media libraries directly to local PC storage with SHA-256 deduplication.
+                Structured engineering playbooks covering quorum replication, Raft consensus, Change Data Capture (CDC), and active-active multi-region failover trade-offs.
               </p>
             </div>
 
             <div class="space-y-4">
               <div class="flex flex-wrap gap-1.5">
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
-                  SHA-256 Index
+                  Consensus
                 </span>
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
-                  Zero-Cloud
+                  CDC
                 </span>
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
-                  Native I/O
+                  Multi-Region
                 </span>
               </div>
 
               <button
                 type="button"
-                onclick="openProjectModal('directsync')"
+                onclick="openProjectModal('handbook')"
                 class="inline-flex items-center gap-1.5 font-mono text-xs text-crimson-600 hover:underline font-medium"
               >
-                <span>Inspect Pipeline</span>
+                <span>Open Playbook Notes</span>
                 <span>→</span>
               </button>
             </div>
@@ -1134,7 +1142,7 @@
               </h3>
             </div>
             <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Systems programming languages, low-latency memory caches, streaming event logs, and petabyte-scale analytical stores.
+              Systems programming languages, desktop runtimes, low-latency caches, streaming logs, and analytical stores.
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
               <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
@@ -1147,16 +1155,16 @@
                 Go
               </span>
               <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+                Rust &amp; Tauri
+              </span>
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
                 C++
               </span>
               <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
-                Redis
+                Redis &amp; Kafka
               </span>
               <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
-                Apache Kafka
-              </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
-                PostgreSQL
+                SQLite &amp; PostgreSQL
               </span>
               <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
                 Azure Data Explorer
@@ -1291,7 +1299,17 @@
 
       <div class="pt-4 border-t border-studioBorderLight dark:border-studioBorderDark flex flex-wrap items-center justify-between gap-3">
         <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            id="modal-download-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-xs bg-crimson-600 hover:bg-crimson-700 text-white transition-colors"
+          >
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span id="modal-download-label">Download Installer</span>
+          </a>
           <a
             id="modal-repo-link"
             href="#"
@@ -1501,6 +1519,33 @@
           > Multi-substrate control plane &amp; distributed consensus active<span class="cursor-blink text-crimson-600 font-bold">_</span>
         </div>
       `,
+      directsync: `
+        <div class="space-y-2.5">
+          <div class="text-crimson-600 font-semibold">$ gh release view v0.2.0 --repo ashishroy077/DirectSync</div>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-zinc-500">architecture:</span>
+              <span class="text-emerald-600 dark:text-emerald-400">Tauri Desktop + Rust Core</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-500">installer:</span>
+              <span>DirectSync_0.2.0_x64-setup.exe</span>
+            </div>
+            <div class="text-zinc-400 pt-1">
+              • Pipeline: <span class="text-zinc-800 dark:text-zinc-200">USB/AFC Stream → SHA-256 Dedup → SQLite</span>
+            </div>
+            <div class="text-zinc-400">
+              • Guarantees: Zero-cloud, lossless EXIF/HEIC/MOV
+            </div>
+          </div>
+        </div>
+        <div class="pt-3 text-xs flex items-center justify-between">
+          <a href="https://github.com/ashishroy077/DirectSync" target="_blank" rel="noopener noreferrer" class="text-crimson-600 hover:underline">
+            github.com/ashishroy077/DirectSync ↗
+          </a>
+          <span class="cursor-blink text-crimson-600 font-bold">_</span>
+        </div>
+      `,
       mcp: `
         <div class="space-y-2.5">
           <div class="text-crimson-600 font-semibold">$ gh repo view ashishroy077/mcp-kusto</div>
@@ -1546,7 +1591,7 @@
             </div>
             <div>
               <span class="text-emerald-600 dark:text-emerald-400">[langs]</span>
-              <span class="ml-1">Python, Java, Go, C++, SQL, Linux Networking</span>
+              <span class="ml-1">Python, Java, Go, Rust, Tauri, C++, SQL</span>
             </div>
           </div>
         </div>
@@ -1554,30 +1599,18 @@
           > 4 domains loaded • 0 unresolved dependencies<span class="cursor-blink text-crimson-600 font-bold">_</span>
         </div>
       `,
-      status: `
+      principles: `
         <div class="space-y-2.5">
-          <div class="text-crimson-600 font-semibold">$ status --nodes --telemetry</div>
+          <div class="text-crimson-600 font-semibold">$ cat principles.md</div>
           <div class="space-y-1.5 text-xs">
-            <div class="flex justify-between">
-              <span>mcp-kusto (adx-kql-bridge)</span>
-              <span class="text-emerald-600 dark:text-emerald-400">ACTIVE • STDIO/SSE</span>
-            </div>
-            <div class="flex justify-between">
-              <span>node-01 (salesforce-backend)</span>
-              <span class="text-emerald-600 dark:text-emerald-400">ONLINE • 99.99%</span>
-            </div>
-            <div class="flex justify-between">
-              <span>node-02 (consensus-sandbox)</span>
-              <span class="text-emerald-600 dark:text-emerald-400">QUORUM OK</span>
-            </div>
-            <div class="flex justify-between">
-              <span>fabric (infiniband-telemetry)</span>
-              <span class="text-zinc-400">VERIFIED</span>
-            </div>
+            <div><span class="text-crimson-600 font-bold">01.</span> Design for partial failure; assume partitions are routine.</div>
+            <div><span class="text-crimson-600 font-bold">02.</span> Measure tail latency (p99/p999) before optimizing averages.</div>
+            <div><span class="text-crimson-600 font-bold">03.</span> Keep control planes simple and data planes deterministic.</div>
+            <div><span class="text-crimson-600 font-bold">04.</span> Own user data locally with zero unnecessary cloud hops.</div>
           </div>
         </div>
         <div class="pt-3 text-xs text-zinc-500">
-          > p99 latency nominal • replication lag &lt; 4ms<span class="cursor-blink text-crimson-600 font-bold">_</span>
+          > EOF • 4 axioms verified<span class="cursor-blink text-crimson-600 font-bold">_</span>
         </div>
       `,
     };
@@ -1711,20 +1744,22 @@
         stack: ['InfiniBand', 'C++', 'Python', 'Linux Kernel', 'HPC Clusters'],
       },
       directsync: {
-        tag: 'DESKTOP // ZERO-CLOUD STORAGE UTILITY',
-        title: 'DirectSync',
+        tag: 'FLAGSHIP RELEASE v0.2.0 // TAURI & RUST DESKTOP SYNC ENGINE',
+        title: 'DirectSync — Zero-Cloud iPhone-to-PC Photo & Video Backup',
+        repoUrl: 'https://github.com/ashishroy077/DirectSync',
+        downloadUrl: 'https://github.com/ashishroy077/DirectSync/releases/download/v0.2.0/DirectSync_0.2.0_x64-setup.exe',
+        downloadLabel: 'Download Windows x64 Installer (v0.2.0)',
         summary:
-          'A native desktop synchronization engine designed to transfer large iPhone photo and video libraries directly to local PC storage over USB/local network without proprietary cloud bottlenecks or compression.',
-        diagram: `[iOS Media Store] ──(USB / Local Stream)──▶ [Chunked Reader]
-                                                   │
-                                                   ▼
-[PC Filesystem (YYYY/MM)] ◀── [Atomic Writer] ◀── [SHA-256 Index]`,
+          'A native cross-platform desktop synchronization engine built with Tauri and Rust (apps/desktop/src-tauri) to stream full-resolution iPhone photo and video libraries directly to local PC storage over USB/AFC without cloud compression or subscription bottlenecks.',
+        diagram: `[iOS Media Store (USB / AFC)] ──(Chunked Rust Stream)──▶ [SHA-256 Hasher]
+                                                                 │
+[PC Archive (YYYY/MM/EXIF)] ◀── [Atomic File Writer] ◀── [SQLite Checkpoint DB]`,
         highlights: [
-          'Content-addressable SHA-256 manifest prevents duplicate transfers across incremental backups.',
-          'Preserves original HEIC, ProRAW, and Live Photo metadata and EXIF timestamps intact.',
-          'Multi-threaded I/O pipeline saturates local bus bandwidth with graceful resume on disconnect.',
+          'Content-addressable SHA-256 manifest deduplicates media across incremental backups in constant time.',
+          'Crash-safe SQLite checkpointing allows interrupted multi-gigabyte USB transfers to resume cleanly.',
+          'Preserves original HEIC, ProRAW, MOV, and Live Photo metadata and EXIF timestamps intact, packaged as a lightweight NSIS Windows x64 installer.',
         ],
-        stack: ['Native Desktop', 'SHA-256', 'Zero-Cloud', 'Filesystem I/O'],
+        stack: ['Tauri v2', 'Rust', 'SHA-256 Index', 'SQLite', 'USB / AFC', 'Zero-Cloud'],
       },
     };
 
@@ -1736,6 +1771,17 @@
       document.getElementById('modal-title').textContent = data.title;
       document.getElementById('modal-summary').textContent = data.summary;
       document.getElementById('modal-diagram').textContent = data.diagram;
+
+      const downloadLinkEl = document.getElementById('modal-download-link');
+      if (data.downloadUrl) {
+        downloadLinkEl.href = data.downloadUrl;
+        document.getElementById('modal-download-label').textContent = data.downloadLabel || 'Download Installer';
+        downloadLinkEl.classList.remove('hidden');
+        downloadLinkEl.classList.add('inline-flex');
+      } else {
+        downloadLinkEl.classList.add('hidden');
+        downloadLinkEl.classList.remove('inline-flex');
+      }
 
       const repoLinkEl = document.getElementById('modal-repo-link');
       if (data.repoUrl) {
