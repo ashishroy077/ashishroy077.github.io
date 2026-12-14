@@ -1406,6 +1406,22 @@
             </a>
             <span>•</span>
             <span class="text-emerald-600 dark:text-emerald-400">ALL SYSTEMS NOMINAL</span>
+            <span id="visitor-counter-sep">•</span>
+            <a
+              id="visitor-counter-wrap"
+              href="https://hits.sh/ashishroy.cv/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Live visitor counter"
+              class="inline-flex items-center opacity-90 hover:opacity-100 transition-opacity"
+            >
+              <img
+                src="https://hits.sh/ashishroy.cv.svg?style=flat-square&label=VISITORS&color=e11d48&labelColor=16161a"
+                alt="Visitor counter"
+                onerror="document.getElementById('visitor-counter-wrap').classList.add('hidden'); document.getElementById('visitor-counter-sep').classList.add('hidden');"
+                class="h-5 rounded-sm"
+              />
+            </a>
           </div>
         </div>
       </div>
@@ -1627,7 +1643,7 @@
             ACK 200: Message Sent
           </div>
           <p>
-            Your message has been delivered directly to Ashish&apos;s inbox without leaving this page.
+            Your message has been delivered directly to Ashish&apos;s inbox.
           </p>
         </div>
 
@@ -2048,6 +2064,9 @@
       if (e.target.id === 'contact-drawer') closeContactDrawer();
     });
 
+    // Replace with your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbySjVepZMJXChIail25nXqhLM6RMRqZuKMdyvR7osI3RGwPkYRT__0InpzAaxZeg6s/exec';
+
     async function handleContactSubmit(event) {
       event.preventDefault();
 
@@ -2078,26 +2097,27 @@
       }
 
       try {
-        const response = await fetch('https://formsubmit.co/ajax/ashishroy077@gmail.com', {
+        if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('REPLACE_WITH_')) {
+          throw new Error('Google Apps Script Web App URL is not configured yet.');
+        }
+
+        const response = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
+          redirect: 'follow',
           headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
+            'Content-Type': 'text/plain;charset=utf-8',
           },
           body: JSON.stringify({
             name,
             email,
             topic,
             message,
-            _subject: subject,
-            _replyto: email,
-            _template: 'table',
-            _captcha: 'false',
+            subject,
           }),
         });
 
         const data = await response.json().catch(() => ({}));
-        if (!response.ok || (data.success !== true && data.success !== 'true')) {
+        if (!response.ok || data.status !== 'success') {
           throw new Error(data.message || `HTTP ${response.status}`);
         }
 
