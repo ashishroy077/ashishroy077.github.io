@@ -812,7 +812,7 @@
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-crimson-600 text-white uppercase tracking-wider font-semibold">
-                    FLAGSHIP RELEASE • V0.3.0
+                    FLAGSHIP RELEASE • V1.0.0
                   </span>
                   <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider font-medium">
                     Desktop // Tauri &amp; Rust Native Sync Engine
@@ -848,11 +848,11 @@
               <div class="space-y-4 mb-6">
                 <div class="space-y-2.5">
                   <h3 class="font-display font-bold text-2xl sm:text-[26px] leading-snug text-zinc-950 dark:text-white">
-                    DirectSync — Zero-Cloud iPhone &amp; Android-to-PC Backup Engine
+                    DirectSync — Your photos, on your PC. No cloud, no subscription.
                   </h3>
 
                   <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                    Cross-platform desktop application built with <span class="text-zinc-900 dark:text-zinc-100 font-medium">Tauri v2 &amp; Rust</span> (<code class="font-mono text-xs text-zinc-700 dark:text-zinc-300">apps/desktop/src-tauri</code>) for deterministic iPhone (USB/AFC) &amp; Android (WPD/MTP) media synchronization. Release <span class="text-zinc-900 dark:text-zinc-100 font-medium">v0.3.0</span> adds <span class="text-zinc-900 dark:text-zinc-100 font-medium">Pause &amp; Resume</span> across disconnects via SQLite + <code class="font-mono text-xs text-zinc-700 dark:text-zinc-300">.part</code> byte-offset checkpoints, automatic per-device subfolders, SHA-256 deduplication, and lossless EXIF/HEIC/MOV preservation.
+                    Cross-platform desktop app (Tauri v2 + Rust) that backs up iPhone (USB/AFC) and Android (MTP) photos straight to your PC — no cloud account, no subscription. <span class="text-zinc-900 dark:text-zinc-100 font-medium">v1.0.0</span> ships a plain-English UI for non-technical users (one big Back Up Now button, actual device model names), onboarding, auto-backup, QR Wi-Fi pairing, family-phone profiles, a searchable library, backup health and safe-to-delete reports, encrypted exports, six languages, and restore/export. Underneath: pause/resume across disconnects via SQLite + <code class="font-mono text-xs text-zinc-700 dark:text-zinc-300">.part</code> checkpoints, per-device folders, deduplication, and lossless EXIF/HEIC/MOV preservation.
                   </p>
                 </div>
 
@@ -860,7 +860,7 @@
                 <div class="rounded-xl border border-studioBorderLight dark:border-studioBorderDark bg-zinc-50/90 dark:bg-zinc-950/80 p-3.5 font-mono text-xs">
                   <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-zinc-500 pb-2 mb-2.5 border-b border-studioBorderLight dark:border-studioBorderDark">
                     <span>PIPELINE TELEMETRY</span>
-                    <span class="text-emerald-600 dark:text-emerald-400">V0.3.0 • WIN X64 NSIS • READY</span>
+                    <span class="text-emerald-600 dark:text-emerald-400">V1.0.0 • WIN X64 NSIS • READY</span>
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-zinc-800 dark:text-zinc-200 leading-relaxed">
                     <div><span class="text-crimson-600">01</span> AFC &amp; WPD/MTP ──▶ Rust Stream</div>
@@ -868,6 +868,7 @@
                     <div><span class="text-crimson-600">03</span> Per-Device Dir ──▶ <span class="text-zinc-500">EXIF</span></div>
                   </div>
                 </div>
+                <img src="directsync-screenshot.svg" alt="DirectSync v1.0.0 backup screen — navy and teal desktop app with one big Back Up Now button" loading="lazy" class="w-full rounded-xl border border-studioBorderLight dark:border-studioBorderDark" />
               </div>
             </div>
 
@@ -895,7 +896,7 @@
 
               <div class="flex flex-wrap items-center gap-2.5">
                 <a
-                  href="https://github.com/ashishroy077/DirectSync/releases/download/v0.3.0/DirectSync_0.3.0_x64-setup.exe"
+                  href="https://github.com/ashishroy077/DirectSync/releases/download/v1.0.0/DirectSync_1.0.0_x64-setup.exe"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-mono text-xs bg-crimson-600 hover:bg-crimson-700 text-white font-medium shadow-sm shadow-crimson-600/20 transition-all"
@@ -905,7 +906,7 @@
                     <polyline points="7 10 12 15 17 10"></polyline>
                     <line x1="12" x2="12" y1="15" y2="3"></line>
                   </svg>
-                  <span>Download Installer (v0.3.0)</span>
+                  <span>Download Installer (v1.0.0)</span>
                 </a>
                 <a
                   href="https://github.com/ashishroy077/DirectSync/releases"
@@ -1824,7 +1825,7 @@
       `,
       directsync: `
         <div class="space-y-2.5">
-          <div class="text-crimson-600 font-semibold">$ gh release view v0.3.0 --repo ashishroy077/DirectSync</div>
+          <div class="text-crimson-600 font-semibold">$ gh release view v1.0.0 --repo ashishroy077/DirectSync</div>
           <div class="space-y-1.5 text-xs">
             <div class="flex justify-between">
               <span class="text-zinc-500">architecture:</span>
@@ -1832,13 +1833,13 @@
             </div>
             <div class="flex justify-between">
               <span class="text-zinc-500">installer:</span>
-              <span>DirectSync_0.3.0_x64-setup.exe</span>
+              <span>DirectSync_1.0.0_x64-setup.exe</span>
             </div>
             <div class="text-zinc-400 pt-1">
               • Pipeline: <span class="text-zinc-800 dark:text-zinc-200">USB/AFC &amp; WPD/MTP → .part Resume → SQLite</span>
             </div>
             <div class="text-zinc-400">
-              • v0.3.0: Pause/Resume across disconnects &amp; per-device subfolders
+              • v1.0.0: plain-English UI, auto-backup, QR pairing, restore/export
             </div>
           </div>
         </div>
@@ -2033,19 +2034,19 @@
         stack: ['InfiniBand', 'C++', 'Python', 'Linux Kernel', 'HPC Clusters'],
       },
       directsync: {
-        tag: 'FLAGSHIP RELEASE v0.3.0 // TAURI & RUST DESKTOP SYNC ENGINE',
-        title: 'DirectSync — Zero-Cloud iPhone & Android-to-PC Backup',
+        tag: 'FLAGSHIP RELEASE v1.0.0 // TAURI & RUST DESKTOP SYNC ENGINE',
+        title: 'DirectSync — Your photos, on your PC. No cloud, no subscription.',
         repoUrl: 'https://github.com/ashishroy077/DirectSync',
-        downloadUrl: 'https://github.com/ashishroy077/DirectSync/releases/download/v0.3.0/DirectSync_0.3.0_x64-setup.exe',
-        downloadLabel: 'Download Windows x64 Installer (v0.3.0)',
+        downloadUrl: 'https://github.com/ashishroy077/DirectSync/releases/download/v1.0.0/DirectSync_1.0.0_x64-setup.exe',
+        downloadLabel: 'Download Windows x64 Installer (v1.0.0)',
         summary:
-          'A native desktop synchronization engine built with Tauri v2 and Rust (apps/desktop/src-tauri) to stream full-resolution iPhone (USB/AFC) and Android (WPD/MTP) photo and video libraries directly to local PC storage without cloud compression. Release v0.3.0 introduces Pause & Resume across device disconnects and automatic per-device backup subfolders.',
+          'A native desktop synchronization engine built with Tauri v2 and Rust (apps/desktop/src-tauri) to stream full-resolution iPhone (USB/AFC) and Android (WPD/MTP) photo and video libraries directly to local PC storage without cloud compression. Release v1.0.0 ships the plain-English redesign, onboarding, auto-backup, QR Wi-Fi pairing, family profiles, searchable library, health/safe-to-delete reports, encrypted exports, localisation, and restore/export.',
         diagram: `[iOS (AFC) / Android (WPD/MTP)] ──(Chunked Rust Stream)──▶ [SHA-256 / BLAKE3]
                                                                 │
 [PC Archive\\<Device Name>\\YYYY/MM] ◀── [Atomic Commit] ◀── [SQLite + .part Offset]`,
         highlights: [
-          'Pause & Resume Backups (v0.3.0): Pause an active USB backup at any time, safely disconnect the phone, and resume cleanly later from saved SQLite + .part byte-offset progress (including WPD/MTP sequential seek fallback for Android).',
-          'Automatic Per-Device Subfolders (v0.3.0): Routes backups automatically into &lt;Backup Root&gt;\\&lt;Device Name&gt; for each connected iPhone or Android device with offline folder switching across Library, Verify, and History.',
+          'Pause & Resume Backups: Pause an active USB backup at any time, safely disconnect the phone, and resume cleanly later from saved SQLite + .part byte-offset progress (including WPD/MTP sequential seek fallback for Android).',
+          'Automatic Per-Device Subfolders: Routes backups automatically into &lt;Backup Root&gt;\\&lt;Device Name&gt; for each connected iPhone or Android device with offline folder switching across Library, Verify, and History.',
           'Diagnostics & Lossless Fidelity: Improved usbmuxd + embedded rusbmux device diagnostics, Hero Command Bar layout alignment, and intact EXIF/HEIC/ProRAW/MOV metadata packaged as a lightweight NSIS Windows x64 installer.',
         ],
         stack: ['Tauri v2', 'Rust', 'iOS AFC / Android MTP', 'SQLite + .part Resume', 'SHA-256 / BLAKE3', 'Zero-Cloud'],
