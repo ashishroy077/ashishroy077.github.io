@@ -31,15 +31,21 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            alabaster: '#FAF9F6',
-            studioDark: '#0D0D0F',
-            studioCardDark: '#16161A',
-            studioBorderDark: '#26262E',
-            studioBorderLight: '#E5E3DC',
-            crimson: {
-              500: '#F43F5E',
-              600: '#E11D48',
-              700: '#BE123C',
+            mist: '#F3F7FA',
+            navyDeep: '#071A2E',
+            navyCard: '#0A2540',
+            navyBorder: '#1B3A52',
+            mistBorder: '#D7E3EC',
+            zinc: {
+            50: '#F3F7FA', 100: '#E6EEF4', 200: '#D7E3EC', 300: '#B9CBD9',
+            400: '#8FA9BC', 500: '#647E94', 600: '#486276', 700: '#334E64',
+            800: '#1B3A52', 900: '#102E47', 950: '#071A2E',
+          },
+          accent: {
+              300: '#5EEAD4',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
             },
           },
           animation: {
@@ -51,17 +57,21 @@
   </script>
 
   <style>
-    /* Subtle Studio Grid Background Texture */
+    /* Calm navy/teal background */
     .bg-grid-pattern {
-      background-size: 36px 36px;
-      background-image: linear-gradient(to right, rgba(120, 120, 128, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(120, 120, 128, 0.08) 1px, transparent 1px);
+      background-size: 56px 56px;
+      background-image: linear-gradient(to right, rgba(13, 148, 136, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 148, 136, 0.05) 1px, transparent 1px);
     }
 
     .dark .bg-grid-pattern {
-      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-image: linear-gradient(to right, rgba(94, 234, 212, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(94, 234, 212, 0.035) 1px, transparent 1px);
     }
+
+    body { line-height: 1.65; }
+    p { line-height: 1.75; }
+    section { scroll-margin-top: 5rem; }
 
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
@@ -76,7 +86,7 @@
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #e11d48;
+      background: #0d9488;
     }
 
     /* Smooth Reveal Animations */
@@ -102,16 +112,16 @@
   </style>
 </head>
 <body
-  class="bg-alabaster text-zinc-900 dark:bg-studioDark dark:text-zinc-100 font-sans antialiased selection:bg-crimson-600 selection:text-white transition-colors duration-300 bg-grid-pattern min-h-screen flex flex-col"
+  class="bg-mist text-zinc-900 dark:bg-navyDeep dark:text-zinc-100 font-sans antialiased selection:bg-accent-600 selection:text-white transition-colors duration-300 bg-grid-pattern min-h-screen flex flex-col"
 >
   <!-- ==================== STICKY GLASSMORPHIC NAVIGATION ==================== -->
   <header
-    class="sticky top-0 z-40 w-full backdrop-blur-md bg-alabaster/80 dark:bg-studioDark/80 border-b border-studioBorderLight dark:border-studioBorderDark transition-colors duration-300"
+    class="sticky top-0 z-40 w-full backdrop-blur-md bg-mist/80 dark:bg-navyDeep/80 border-b border-mistBorder dark:border-navyBorder transition-colors duration-300"
   >
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between">
       <!-- Brand Monogram -->
       <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
-        <div class="relative w-8 h-8 rounded-full overflow-hidden border border-studioBorderLight dark:border-studioBorderDark group-hover:border-crimson-600 transition-colors bg-zinc-900 shrink-0">
+        <div class="relative w-8 h-8 rounded-full overflow-hidden border border-mistBorder dark:border-navyBorder group-hover:border-accent-600 transition-colors bg-zinc-900 shrink-0">
           <img
             src="avatar.jpg"
             alt="Ashish Roy"
@@ -125,10 +135,10 @@
         <span
           class="font-display font-bold text-xl tracking-tight text-zinc-900 dark:text-white flex items-center"
         >
-          AR<span class="text-crimson-600">.</span>
+          AR<span class="text-accent-600">.</span>
         </span>
         <span
-          class="hidden sm:inline-block font-mono text-[11px] uppercase tracking-widest px-2 py-0.5 rounded-md border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 dark:text-zinc-400 group-hover:border-crimson-600/50 transition-colors"
+          class="hidden sm:inline-block font-mono text-[11px] uppercase tracking-widest px-2 py-0.5 rounded-md border border-mistBorder dark:border-navyBorder text-zinc-500 dark:text-zinc-400 group-hover:border-accent-600/50 transition-colors"
         >
           HYD // IN
         </span>
@@ -149,9 +159,9 @@
         <button
           id="theme-toggle"
           type="button"
-          aria-label="Toggle Studio Theme"
-          class="p-2.5 rounded-xl border border-studioBorderLight dark:border-studioBorderDark bg-white/70 dark:bg-studioCardDark/90 text-zinc-700 dark:text-zinc-300 hover:border-crimson-600/60 hover:text-crimson-600 dark:hover:text-crimson-500 transition-all"
-          title="Switch Light / Dark Studio Theme"
+          aria-label="Toggle Colour Theme"
+          class="p-2.5 rounded-xl border border-mistBorder dark:border-navyBorder bg-white/70 dark:bg-navyCard/90 text-zinc-700 dark:text-zinc-300 hover:border-accent-600/60 hover:text-accent-600 dark:hover:text-accent-500 transition-all"
+          title="Switch Light / Dark Colour Theme"
         >
           <!-- Sun Icon (Dark Mode Active) -->
           <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -168,7 +178,7 @@
         <button
           type="button"
           onclick="openContactDrawer()"
-          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-zinc-900 text-alabaster dark:bg-alabaster dark:text-zinc-900 hover:bg-crimson-600 dark:hover:bg-crimson-600 dark:hover:text-white transition-colors"
+          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-zinc-900 text-mist dark:bg-mist dark:text-zinc-900 hover:bg-accent-600 dark:hover:bg-accent-600 dark:hover:text-white transition-colors"
         >
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
           Connect
@@ -179,7 +189,7 @@
           id="mobile-menu-btn"
           type="button"
           aria-label="Open Navigation Menu"
-          class="md:hidden p-2.5 rounded-xl border border-studioBorderLight dark:border-studioBorderDark bg-white/70 dark:bg-studioCardDark text-zinc-700 dark:text-zinc-300"
+          class="md:hidden p-2.5 rounded-xl border border-mistBorder dark:border-navyBorder bg-white/70 dark:bg-navyCard text-zinc-700 dark:text-zinc-300"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="4" x2="20" y1="12" y2="12"></line>
@@ -193,7 +203,7 @@
     <!-- Mobile Navigation Dropdown -->
     <div
       id="mobile-menu"
-      class="hidden md:hidden border-t border-studioBorderLight dark:border-studioBorderDark bg-alabaster/95 dark:bg-studioDark/95 backdrop-blur-lg px-4 pt-3 pb-5 space-y-2"
+      class="hidden md:hidden border-t border-mistBorder dark:border-navyBorder bg-mist/95 dark:bg-navyDeep/95 backdrop-blur-lg px-4 pt-3 pb-5 space-y-2"
     >
       <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60">About</a>
       <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60">Experience</a>
@@ -206,15 +216,15 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main id="top" class="flex-1">
     <!-- 1. HERO SECTION -->
-    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 md:pt-24 md:pb-28">
+    <section id="about" class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 pb-24 md:pt-28 md:pb-36">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         <!-- Left Column: Identity & Bio -->
         <div class="lg:col-span-7 space-y-6 reveal">
           <!-- Role Badge -->
           <div
-            class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-studioBorderLight dark:border-studioBorderDark bg-white/80 dark:bg-studioCardDark/90 shadow-sm"
+            class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-mistBorder dark:border-navyBorder bg-white/80 dark:bg-navyCard/90 shadow-sm"
           >
-            <span class="w-2 h-2 rounded-full bg-crimson-600"></span>
+            <span class="w-2 h-2 rounded-full bg-accent-600"></span>
             <span class="font-mono text-xs tracking-tight text-zinc-700 dark:text-zinc-300">
               Senior Member of Technical Staff • 11+ years • Cloud &amp; distributed systems
             </span>
@@ -223,9 +233,9 @@
           <!-- Compact Avatar + Display Headline -->
           <div class="space-y-4">
             <div class="flex items-center gap-4 sm:gap-5">
-              <!-- Compact 80px Studio Avatar -->
+              <!-- Compact avatar -->
               <div class="relative shrink-0 group">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-0.5 bg-gradient-to-br from-crimson-600/80 via-studioBorderLight to-studioBorderLight dark:via-studioBorderDark dark:to-studioBorderDark shadow-md">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-0.5 bg-gradient-to-br from-accent-600/80 via-mistBorder to-mistBorder dark:via-navyBorder dark:to-navyBorder shadow-md">
                   <div class="w-full h-full rounded-[14px] overflow-hidden bg-zinc-900 relative">
                     <img
                       src="avatar.jpg"
@@ -237,14 +247,14 @@
                       id="hero-avatar-fallback"
                       class="hidden w-full h-full flex items-center justify-center bg-zinc-900 font-display font-bold text-lg text-white"
                     >
-                      AR<span class="text-crimson-600">.</span>
+                      AR<span class="text-accent-600">.</span>
                     </div>
                   </div>
                 </div>
                 <!-- Live Status Dot -->
                 <span
                   title="Online • Hyderabad, IN"
-                  class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-alabaster dark:ring-studioDark"
+                  class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-mist dark:ring-navyDeep"
                 ></span>
               </div>
 
@@ -252,18 +262,18 @@
                 <h1
                   class="font-display font-bold text-4xl sm:text-6xl lg:text-[62px] tracking-tight leading-[1.05] text-zinc-950 dark:text-white"
                 >
-                  Ashish Roy<span class="text-crimson-600">.</span>
+                  Ashish Roy<span class="text-accent-600">.</span>
                 </h1>
                 <div class="font-mono text-xs text-zinc-500 dark:text-zinc-400 mt-1 flex flex-wrap items-center gap-2">
                   <span>SMTS @ Salesforce</span>
-                  <span class="text-crimson-600">•</span>
+                  <span class="text-accent-600">•</span>
                   <span>Ex-Microsoft</span>
-                  <span class="text-crimson-600">•</span>
+                  <span class="text-accent-600">•</span>
                   <a
                     href="https://github.com/ashishroy077"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="hover:text-crimson-600 transition-colors"
+                    class="hover:text-accent-600 transition-colors"
                   >
                     @ashishroy077
                   </a>
@@ -286,7 +296,7 @@
             <button
               type="button"
               onclick="openContactDrawer()"
-              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-sm bg-crimson-600 hover:bg-crimson-700 text-white shadow-lg shadow-crimson-600/20 transition-all"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-sm bg-accent-600 hover:bg-accent-700 text-white shadow-lg shadow-accent-600/20 transition-all"
             >
               <span>Get in touch</span>
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -297,7 +307,7 @@
 
             <a
               href="#projects"
-              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-sm border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark text-zinc-900 dark:text-zinc-100 hover:border-crimson-600/60 transition-all"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-sm border border-mistBorder dark:border-navyBorder bg-white dark:bg-navyCard text-zinc-900 dark:text-zinc-100 hover:border-accent-600/60 transition-all"
             >
               <span>View work</span>
             </a>
@@ -306,9 +316,9 @@
               href="https://github.com/ashishroy077"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-sm border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark text-zinc-900 dark:text-zinc-100 hover:border-crimson-600/60 transition-all"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-sm border border-mistBorder dark:border-navyBorder bg-white dark:bg-navyCard text-zinc-900 dark:text-zinc-100 hover:border-accent-600/60 transition-all"
             >
-              <svg class="w-4 h-4 text-crimson-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg class="w-4 h-4 text-accent-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
               </svg>
               <span>GitHub</span>
@@ -323,9 +333,9 @@
               href="https://www.linkedin.com/in/ashish-roy/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-sm border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark text-zinc-900 dark:text-zinc-100 hover:border-crimson-600/60 transition-all"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-sm border border-mistBorder dark:border-navyBorder bg-white dark:bg-navyCard text-zinc-900 dark:text-zinc-100 hover:border-accent-600/60 transition-all"
             >
-              <svg class="w-4 h-4 text-crimson-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg class="w-4 h-4 text-accent-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"></path>
               </svg>
               <span>LinkedIn</span>
@@ -340,9 +350,9 @@
               type="button"
               id="copy-handle-btn"
               onclick="copyProfileHandle()"
-              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-mono text-xs border border-studioBorderLight dark:border-studioBorderDark bg-white/60 dark:bg-studioCardDark/60 text-zinc-700 dark:text-zinc-300 hover:border-crimson-600/60 transition-all"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-mono text-xs border border-mistBorder dark:border-navyBorder bg-white/60 dark:bg-navyCard/60 text-zinc-700 dark:text-zinc-300 hover:border-accent-600/60 transition-all"
             >
-              <svg class="w-3.5 h-3.5 text-crimson-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="w-3.5 h-3.5 text-accent-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
                 <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
               </svg>
@@ -352,7 +362,7 @@
 
           <!-- Quick Telemetry Metadata Strip -->
           <div
-            class="pt-4 grid grid-cols-3 gap-4 border-t border-studioBorderLight dark:border-studioBorderDark max-w-lg"
+            class="pt-4 grid grid-cols-3 gap-4 border-t border-mistBorder dark:border-navyBorder max-w-lg"
           >
             <div>
               <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Experience</div>
@@ -376,14 +386,14 @@
         <div class="lg:col-span-5 reveal">
           <!-- Interactive System Architecture / Terminal Widget -->
           <div
-            class="rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white/95 dark:bg-studioCardDark shadow-2xl shadow-black/5 dark:shadow-black/50 overflow-hidden"
+            class="rounded-2xl border border-mistBorder dark:border-navyBorder bg-white/95 dark:bg-navyCard shadow-2xl shadow-black/5 dark:shadow-black/50 overflow-hidden"
           >
             <!-- Terminal Header Bar -->
             <div
-              class="px-4 py-3 border-b border-studioBorderLight dark:border-studioBorderDark bg-zinc-100/80 dark:bg-zinc-900/90 flex items-center justify-between"
+              class="px-4 py-3 border-b border-mistBorder dark:border-navyBorder bg-zinc-100/80 dark:bg-zinc-900/90 flex items-center justify-between"
             >
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-crimson-600/90"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-accent-600/90"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
                 <span class="ml-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
@@ -399,7 +409,7 @@
 
             <!-- Interactive Command Tabs -->
             <div
-              class="px-3 pt-2.5 pb-2 border-b border-studioBorderLight dark:border-studioBorderDark bg-zinc-50/70 dark:bg-zinc-950/40 flex flex-wrap gap-1.5"
+              class="px-3 pt-2.5 pb-2 border-b border-mistBorder dark:border-navyBorder bg-zinc-50/70 dark:bg-zinc-950/40 flex flex-wrap gap-1.5"
               role="tablist"
               aria-label="Terminal Commands"
             >
@@ -407,7 +417,7 @@
                 type="button"
                 onclick="runTerminalCmd('whoami')"
                 data-cmd="whoami"
-                class="term-tab px-2.5 py-1 rounded-lg font-mono text-xs transition-all bg-crimson-600 text-white"
+                class="term-tab px-2.5 py-1 rounded-lg font-mono text-xs transition-all bg-accent-600 text-white"
               >
                 $ whoami
               </button>
@@ -455,10 +465,10 @@
 
             <!-- Terminal Footer Bar -->
             <div
-              class="px-4 py-2.5 border-t border-studioBorderLight dark:border-studioBorderDark bg-zinc-50/70 dark:bg-zinc-900/50 flex items-center justify-between font-mono text-[11px] text-zinc-500"
+              class="px-4 py-2.5 border-t border-mistBorder dark:border-navyBorder bg-zinc-50/70 dark:bg-zinc-900/50 flex items-center justify-between font-mono text-[11px] text-zinc-500"
             >
               <span>Click commands above to inspect telemetry</span>
-              <span class="text-crimson-600 font-medium">UTF-8 • zsh</span>
+              <span class="text-accent-600 font-medium">UTF-8 • zsh</span>
             </div>
           </div>
         </div>
@@ -468,13 +478,13 @@
     <!-- ==================== 2. EXPERIENCE TIMELINE ==================== -->
     <section
       id="experience"
-      class="border-t border-studioBorderLight dark:border-studioBorderDark py-20 md:py-24"
+      class="border-t border-mistBorder dark:border-navyBorder py-24 md:py-32"
     >
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         <!-- Section Header -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
           <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-crimson-600 block mb-2">
+            <span class="font-mono text-xs uppercase tracking-widest text-accent-600 block mb-2">
               01 // Career Trajectory
             </span>
             <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-zinc-950 dark:text-white">
@@ -484,23 +494,23 @@
         </div>
 
         <!-- Timeline Cards -->
-        <div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-px before:bg-studioBorderLight dark:before:bg-studioBorderDark">
+        <div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-px before:bg-mistBorder dark:before:bg-navyBorder">
           <!-- Role 1: Salesforce -->
           <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group reveal">
             <!-- Timeline Node -->
             <div
-              class="flex items-center justify-center w-10 h-10 rounded-full border border-crimson-600/50 bg-alabaster dark:bg-studioDark text-crimson-600 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10"
+              class="flex items-center justify-center w-10 h-10 rounded-full border border-accent-600/50 bg-mist dark:bg-navyDeep text-accent-600 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10"
             >
-              <span class="w-2.5 h-2.5 rounded-full bg-crimson-600 animate-pulse"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-accent-600 animate-pulse"></span>
             </div>
 
             <!-- Card Content -->
             <div
-              class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white/90 dark:bg-studioCardDark hover:border-crimson-600/50 transition-all shadow-sm"
+              class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-mistBorder dark:border-navyBorder bg-white/90 dark:bg-navyCard hover:border-accent-600/50 transition-all shadow-sm"
             >
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span
-                  class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-crimson-600/10 text-crimson-600 font-medium"
+                  class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-accent-600/10 text-accent-600 font-medium"
                 >
                   Jul 2025 – Present • Hyderabad, India
                 </span>
@@ -511,7 +521,7 @@
                 Senior Member of Technical Staff
               </h3>
               <div class="flex items-center gap-2.5 mt-1.5 mb-4">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-zinc-900 p-1 shrink-0 shadow-sm">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-mistBorder dark:border-navyBorder bg-white dark:bg-zinc-900 p-1 shrink-0 shadow-sm">
                   <img
                     src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Salesforce.com_logo.svg"
                     alt="Salesforce logo"
@@ -531,10 +541,10 @@
               </p>
 
               <div class="flex flex-wrap gap-1.5">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-crimson-600/10 text-crimson-600 font-medium">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-accent-600/10 text-accent-600 font-medium">
                   Hyperforce
                 </span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-crimson-600/10 text-crimson-600 font-medium">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-accent-600/10 text-accent-600 font-medium">
                   GCP Enablement
                 </span>
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
@@ -551,7 +561,7 @@
           <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group reveal">
             <!-- Timeline Node -->
             <div
-              class="flex items-center justify-center w-10 h-10 rounded-full border border-studioBorderLight dark:border-studioBorderDark bg-alabaster dark:bg-studioDark text-zinc-500 dark:text-zinc-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10"
+              class="flex items-center justify-center w-10 h-10 rounded-full border border-mistBorder dark:border-navyBorder bg-mist dark:bg-navyDeep text-zinc-500 dark:text-zinc-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10"
             >
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect width="16" height="16" x="4" y="4" rx="2"></rect>
@@ -562,7 +572,7 @@
 
             <!-- Card Content -->
             <div
-              class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white/90 dark:bg-studioCardDark hover:border-crimson-600/50 transition-all shadow-sm"
+              class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl border border-mistBorder dark:border-navyBorder bg-white/90 dark:bg-navyCard hover:border-accent-600/50 transition-all shadow-sm"
             >
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span
@@ -577,7 +587,7 @@
                 Software Engineer II
               </h3>
               <div class="flex items-center gap-2.5 mt-1.5 mb-4">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-zinc-900 p-1.5 shrink-0 shadow-sm">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-mistBorder dark:border-navyBorder bg-white dark:bg-zinc-900 p-1.5 shrink-0 shadow-sm">
                   <img
                     src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg"
                     alt="Microsoft logo"
@@ -617,9 +627,9 @@
           <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group reveal">
             <!-- Subtle Timeline Node -->
             <div
-              class="flex items-center justify-center w-9 h-9 ml-0.5 md:ml-0 rounded-full border border-studioBorderLight dark:border-studioBorderDark bg-alabaster dark:bg-studioDark text-zinc-400 shadow-sm shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10"
+              class="flex items-center justify-center w-9 h-9 ml-0.5 md:ml-0 rounded-full border border-mistBorder dark:border-navyBorder bg-mist dark:bg-navyDeep text-zinc-400 shadow-sm shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10"
             >
-              <svg class="w-4 h-4 text-zinc-500 group-hover:text-crimson-600 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="w-4 h-4 text-zinc-500 group-hover:text-accent-600 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path>
                 <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path>
                 <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path>
@@ -628,9 +638,9 @@
 
             <!-- Consolidated Multi-Row Card Content -->
             <div
-              class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] p-5 sm:p-6 rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white/80 dark:bg-studioCardDark/85 hover:border-crimson-600/40 transition-all shadow-sm"
+              class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] p-5 sm:p-6 rounded-2xl border border-mistBorder dark:border-navyBorder bg-white/80 dark:bg-navyCard/85 hover:border-accent-600/40 transition-all shadow-sm"
             >
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-studioBorderLight dark:border-studioBorderDark">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-mistBorder dark:border-navyBorder">
                 <div>
                   <h3 class="font-display font-bold text-lg text-zinc-950 dark:text-white">
                     Earlier Engineering Foundation
@@ -646,12 +656,12 @@
                 </span>
               </div>
 
-              <div class="divide-y divide-studioBorderLight/70 dark:divide-studioBorderDark/70">
+              <div class="divide-y divide-mistBorder/70 dark:divide-navyBorder/70">
                 <!-- Oracle -->
                 <div class="py-3 first:pt-0">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      <span class="inline-flex items-center justify-center h-6 px-1.5 rounded-md border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-zinc-900 shrink-0 shadow-sm">
+                      <span class="inline-flex items-center justify-center h-6 px-1.5 rounded-md border border-mistBorder dark:border-navyBorder bg-white dark:bg-zinc-900 shrink-0 shadow-sm">
                         <img
                           src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg"
                           alt="Oracle logo"
@@ -674,7 +684,7 @@
                 <div class="py-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      <span class="inline-flex items-center justify-center h-6 px-1.5 rounded-md border border-studioBorderLight dark:border-zinc-700 bg-white shrink-0 shadow-sm">
+                      <span class="inline-flex items-center justify-center h-6 px-1.5 rounded-md border border-mistBorder dark:border-zinc-700 bg-white shrink-0 shadow-sm">
                         <img
                           src="https://pramati.com/wp-content/themes/twentynineteen-child/images/logo.svg"
                           alt="Pramati Technologies logo"
@@ -697,7 +707,7 @@
                 <div class="py-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-md border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-zinc-900 p-0.5 shrink-0 shadow-sm">
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-md border border-mistBorder dark:border-navyBorder bg-white dark:bg-zinc-900 p-0.5 shrink-0 shadow-sm">
                         <img
                           src="https://upload.wikimedia.org/wikipedia/commons/0/05/AT%26T_Globe_2016.svg"
                           alt="AT&amp;T logo"
@@ -720,7 +730,7 @@
                 <div class="py-3 last:pb-0">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      <span class="inline-flex items-center justify-center h-6 px-1.5 rounded-md border border-studioBorderLight dark:border-zinc-700 bg-white shrink-0 shadow-sm">
+                      <span class="inline-flex items-center justify-center h-6 px-1.5 rounded-md border border-mistBorder dark:border-zinc-700 bg-white shrink-0 shadow-sm">
                         <img
                           src="https://www.mindfiresolutions.com/wp-content/uploads/2023/04/mfs-logo.png"
                           alt="Mindfire Solutions logo"
@@ -748,13 +758,13 @@
     <!-- ==================== 3. FEATURED PROJECTS & SYSTEMS ==================== -->
     <section
       id="projects"
-      class="border-t border-studioBorderLight dark:border-studioBorderDark py-20 md:py-24 bg-white/40 dark:bg-zinc-950/30"
+      class="border-t border-mistBorder dark:border-navyBorder py-24 md:py-32 bg-white/40 dark:bg-zinc-950/30"
     >
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         <!-- Section Header + Filter Pills -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
           <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-crimson-600 block mb-2">
+            <span class="font-mono text-xs uppercase tracking-widest text-accent-600 block mb-2">
               02 // Selected Architecture &amp; Open Source
             </span>
             <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-zinc-950 dark:text-white">
@@ -768,7 +778,7 @@
               type="button"
               onclick="filterProjects('all')"
               data-filter="all"
-              class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs bg-zinc-900 text-alabaster dark:bg-alabaster dark:text-zinc-900 transition-all"
+              class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs bg-zinc-900 text-mist dark:bg-mist dark:text-zinc-900 transition-all"
             >
               All Systems
             </button>
@@ -776,7 +786,7 @@
               type="button"
               onclick="filterProjects('desktop')"
               data-filter="desktop"
-              class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs border border-studioBorderLight dark:border-studioBorderDark text-zinc-600 dark:text-zinc-400 hover:border-crimson-600/60 transition-all"
+              class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs border border-mistBorder dark:border-navyBorder text-zinc-600 dark:text-zinc-400 hover:border-accent-600/60 transition-all"
             >
               Desktop Utility
             </button>
@@ -784,7 +794,7 @@
               type="button"
               onclick="filterProjects('mcp')"
               data-filter="mcp"
-              class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs border border-studioBorderLight dark:border-studioBorderDark text-zinc-600 dark:text-zinc-400 hover:border-crimson-600/60 transition-all"
+              class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs border border-mistBorder dark:border-navyBorder text-zinc-600 dark:text-zinc-400 hover:border-accent-600/60 transition-all"
             >
               AI &amp; MCP
             </button>
@@ -792,7 +802,7 @@
               type="button"
               onclick="filterProjects('distributed')"
               data-filter="distributed"
-              class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs border border-studioBorderLight dark:border-studioBorderDark text-zinc-600 dark:text-zinc-400 hover:border-crimson-600/60 transition-all"
+              class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs border border-mistBorder dark:border-navyBorder text-zinc-600 dark:text-zinc-400 hover:border-accent-600/60 transition-all"
             >
               Distributed Systems
             </button>
@@ -800,7 +810,7 @@
               type="button"
               onclick="filterProjects('infrastructure')"
               data-filter="infrastructure"
-              class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs border border-studioBorderLight dark:border-studioBorderDark text-zinc-600 dark:text-zinc-400 hover:border-crimson-600/60 transition-all"
+              class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs border border-mistBorder dark:border-navyBorder text-zinc-600 dark:text-zinc-400 hover:border-accent-600/60 transition-all"
             >
               Infrastructure
             </button>
@@ -812,15 +822,15 @@
           <!-- Card 1 (Row 1, Cols 1-2 Flagship Release): DirectSync -->
           <article
             data-category="desktop"
-            class="project-card md:col-span-2 lg:col-span-2 group rounded-2xl border border-crimson-600/50 bg-white dark:bg-studioCardDark p-6 sm:p-7 flex flex-col justify-between hover:border-crimson-600 transition-all shadow-md reveal"
+            class="project-card md:col-span-2 lg:col-span-2 group rounded-2xl border border-accent-600/50 bg-white dark:bg-navyCard p-6 sm:p-7 flex flex-col justify-between hover:border-accent-600 transition-all shadow-md reveal"
           >
             <div>
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-crimson-600 text-white uppercase tracking-wider font-semibold">
+                  <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-accent-600 text-white uppercase tracking-wider font-semibold">
                     FLAGSHIP RELEASE • V1.0.0
                   </span>
-                  <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider font-medium">
+                  <span class="font-mono text-xs text-accent-600 uppercase tracking-wider font-medium">
                     Desktop // Tauri &amp; Rust Native Sync Engine
                   </span>
                 </div>
@@ -830,7 +840,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     title="View ashishroy077/DirectSync on GitHub"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300 hover:border-crimson-600 hover:text-crimson-600 transition-colors"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300 hover:border-accent-600 hover:text-accent-600 transition-colors"
                   >
                     <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
@@ -840,7 +850,7 @@
                   <button
                     type="button"
                     onclick="openProjectModal('directsync')"
-                    class="p-2 rounded-xl border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 group-hover:text-crimson-600 group-hover:border-crimson-600/50 transition-colors"
+                    class="p-2 rounded-xl border border-mistBorder dark:border-navyBorder text-zinc-500 group-hover:text-accent-600 group-hover:border-accent-600/50 transition-colors"
                     aria-label="Inspect DirectSync Architecture"
                   >
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -863,23 +873,23 @@
                 </div>
 
                 <!-- Architectural Pipeline Preview Banner -->
-                <div class="rounded-xl border border-studioBorderLight dark:border-studioBorderDark bg-zinc-50/90 dark:bg-zinc-950/80 p-3.5 font-mono text-xs">
-                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-zinc-500 pb-2 mb-2.5 border-b border-studioBorderLight dark:border-studioBorderDark">
+                <div class="rounded-xl border border-mistBorder dark:border-navyBorder bg-zinc-50/90 dark:bg-zinc-950/80 p-3.5 font-mono text-xs">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-zinc-500 pb-2 mb-2.5 border-b border-mistBorder dark:border-navyBorder">
                     <span>PIPELINE TELEMETRY</span>
                     <span class="text-emerald-600 dark:text-emerald-400">V1.0.0 • WIN X64 NSIS • READY</span>
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-zinc-800 dark:text-zinc-200 leading-relaxed">
-                    <div><span class="text-crimson-600">01</span> AFC &amp; WPD/MTP ──▶ Rust Stream</div>
-                    <div><span class="text-crimson-600">02</span> Pause/Resume ──▶ .part + SQLite</div>
-                    <div><span class="text-crimson-600">03</span> Per-Device Dir ──▶ <span class="text-zinc-500">EXIF</span></div>
+                    <div><span class="text-accent-600">01</span> AFC &amp; WPD/MTP ──▶ Rust Stream</div>
+                    <div><span class="text-accent-600">02</span> Pause/Resume ──▶ .part + SQLite</div>
+                    <div><span class="text-accent-600">03</span> Per-Device Dir ──▶ <span class="text-zinc-500">EXIF</span></div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="pt-4 border-t border-studioBorderLight/80 dark:border-studioBorderDark/80 flex flex-col gap-3.5">
+            <div class="pt-4 border-t border-mistBorder/80 dark:border-navyBorder/80 flex flex-col gap-3.5">
               <div class="flex flex-wrap gap-1.5">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-crimson-600/10 text-crimson-600 font-medium">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-accent-600/10 text-accent-600 font-medium">
                   Tauri v2 &amp; Rust
                 </span>
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
@@ -904,7 +914,7 @@
                   href="https://github.com/ashishroy077/DirectSync/releases/download/v1.0.0/DirectSync_1.0.0_x64-setup.exe"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-mono text-xs bg-crimson-600 hover:bg-crimson-700 text-white font-medium shadow-sm shadow-crimson-600/20 transition-all"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-mono text-xs bg-accent-600 hover:bg-accent-700 text-white font-medium shadow-sm shadow-accent-600/20 transition-all"
                 >
                   <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -917,9 +927,9 @@
                   href="https://github.com/ashishroy077/DirectSync/releases"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-xs border border-studioBorderLight dark:border-studioBorderDark text-zinc-800 dark:text-zinc-200 hover:border-crimson-600 hover:text-crimson-600 transition-colors font-medium"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-xs border border-mistBorder dark:border-navyBorder text-zinc-800 dark:text-zinc-200 hover:border-accent-600 hover:text-accent-600 transition-colors font-medium"
                 >
-                  <svg class="w-3.5 h-3.5 text-crimson-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <svg class="w-3.5 h-3.5 text-accent-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
                   </svg>
                   <span>GitHub Releases</span>
@@ -927,7 +937,7 @@
                 <button
                   type="button"
                   onclick="openProjectModal('directsync')"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-xs border border-studioBorderLight dark:border-studioBorderDark text-zinc-800 dark:text-zinc-200 hover:border-crimson-600 hover:text-crimson-600 transition-colors font-medium"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-xs border border-mistBorder dark:border-navyBorder text-zinc-800 dark:text-zinc-200 hover:border-accent-600 hover:text-accent-600 transition-colors font-medium"
                 >
                   <span>Inspect Architecture</span>
                   <span>→</span>
@@ -939,21 +949,21 @@
           <!-- Card 2 (Row 1, Col 3): SkillMesh -->
           <article
             data-category="mcp"
-            class="project-card md:col-span-1 lg:col-span-1 group rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark p-6 flex flex-col justify-between hover:border-crimson-600/60 transition-all shadow-sm reveal"
+            class="project-card md:col-span-1 lg:col-span-1 group rounded-2xl border border-mistBorder dark:border-navyBorder bg-white dark:bg-navyCard p-6 flex flex-col justify-between hover:border-accent-600/60 transition-all shadow-sm reveal"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider font-semibold">
+                <span class="font-mono text-xs text-accent-600 uppercase tracking-wider font-semibold">
                   AI &amp; Agents // Private Design
                 </span>
                 <div class="flex items-center gap-2 shrink-0">
-                  <span class="font-mono text-[10px] px-2 py-0.5 rounded-md border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded-md border border-mistBorder dark:border-navyBorder text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                     Private
                   </span>
                   <button
                     type="button"
                     onclick="openProjectModal('skillmesh')"
-                    class="p-2 rounded-xl border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 group-hover:text-crimson-600 group-hover:border-crimson-600/50 transition-colors shrink-0"
+                    class="p-2 rounded-xl border border-mistBorder dark:border-navyBorder text-zinc-500 group-hover:text-accent-600 group-hover:border-accent-600/50 transition-colors shrink-0"
                     aria-label="Inspect SkillMesh Architecture"
                   >
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -972,16 +982,16 @@
                 Centralized uber-router solving skill sprawl. Queries a skill registry and access policies, uses an LLM planner to choose and order skills, and runs with user approval. Drop skills into <code class="font-mono text-xs text-zinc-700 dark:text-zinc-300">skills/</code> and update registry metadata for instant discovery.
               </p>
 
-              <div class="rounded-xl border border-studioBorderLight dark:border-studioBorderDark bg-zinc-50/90 dark:bg-zinc-950/80 p-3 font-mono text-[11px] mb-5 space-y-1 text-zinc-700 dark:text-zinc-300">
-                <div><span class="text-crimson-600">01</span> Task ──▶ Registry + Policy</div>
-                <div><span class="text-crimson-600">02</span> LLM ──▶ Ordered Skill Plan</div>
-                <div><span class="text-crimson-600">03</span> Approve ──▶ <span class="text-zinc-500">skills/*</span> Run</div>
+              <div class="rounded-xl border border-mistBorder dark:border-navyBorder bg-zinc-50/90 dark:bg-zinc-950/80 p-3 font-mono text-[11px] mb-5 space-y-1 text-zinc-700 dark:text-zinc-300">
+                <div><span class="text-accent-600">01</span> Task ──▶ Registry + Policy</div>
+                <div><span class="text-accent-600">02</span> LLM ──▶ Ordered Skill Plan</div>
+                <div><span class="text-accent-600">03</span> Approve ──▶ <span class="text-zinc-500">skills/*</span> Run</div>
               </div>
             </div>
 
             <div class="space-y-4">
               <div class="flex flex-wrap gap-1.5">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-crimson-600/10 text-crimson-600 font-medium">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-accent-600/10 text-accent-600 font-medium">
                   LLM Router
                 </span>
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
@@ -996,7 +1006,7 @@
                 <button
                   type="button"
                   onclick="openProjectModal('skillmesh')"
-                  class="inline-flex items-center gap-1.5 font-mono text-xs text-crimson-600 hover:underline font-medium"
+                  class="inline-flex items-center gap-1.5 font-mono text-xs text-accent-600 hover:underline font-medium"
                 >
                   <span>Inspect Architecture</span>
                   <span>→</span>
@@ -1008,11 +1018,11 @@
           <!-- Card 3 (Row 2, Cols 1-2): mcp-kusto -->
           <article
             data-category="mcp"
-            class="project-card md:col-span-1 lg:col-span-2 group rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark p-6 flex flex-col justify-between hover:border-crimson-600/60 transition-all shadow-sm reveal"
+            class="project-card md:col-span-1 lg:col-span-2 group rounded-2xl border border-mistBorder dark:border-navyBorder bg-white dark:bg-navyCard p-6 flex flex-col justify-between hover:border-accent-600/60 transition-all shadow-sm reveal"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider font-semibold">
+                <span class="font-mono text-xs text-accent-600 uppercase tracking-wider font-semibold">
                   Open Source // MCP Server
                 </span>
                 <div class="flex items-center gap-2 shrink-0">
@@ -1021,7 +1031,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     title="View ashishroy077/mcp-kusto on GitHub"
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[11px] border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300 hover:border-crimson-600 hover:text-crimson-600 transition-colors"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[11px] border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300 hover:border-accent-600 hover:text-accent-600 transition-colors"
                   >
                     <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
@@ -1031,7 +1041,7 @@
                   <button
                     type="button"
                     onclick="openProjectModal('mcpkusto')"
-                    class="p-2 rounded-xl border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 group-hover:text-crimson-600 group-hover:border-crimson-600/50 transition-colors"
+                    class="p-2 rounded-xl border border-mistBorder dark:border-navyBorder text-zinc-500 group-hover:text-accent-600 group-hover:border-accent-600/50 transition-colors"
                     aria-label="Inspect mcp-kusto Architecture"
                   >
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1053,7 +1063,7 @@
 
             <div class="space-y-4">
               <div class="flex flex-wrap gap-1.5">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-crimson-600/10 text-crimson-600 font-medium">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-accent-600/10 text-accent-600 font-medium">
                   MCP Protocol
                 </span>
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
@@ -1068,7 +1078,7 @@
                 <button
                   type="button"
                   onclick="openProjectModal('mcpkusto')"
-                  class="inline-flex items-center gap-1.5 font-mono text-xs text-crimson-600 hover:underline font-medium"
+                  class="inline-flex items-center gap-1.5 font-mono text-xs text-accent-600 hover:underline font-medium"
                 >
                   <span>Inspect MCP Tool Flow</span>
                   <span>→</span>
@@ -1093,17 +1103,17 @@
           <!-- Card 4 (Row 2, Col 3): Distributed Rate Limiter & Cache Shield -->
           <article
             data-category="distributed"
-            class="project-card lg:col-span-1 group rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark p-6 flex flex-col justify-between hover:border-crimson-600/60 transition-all shadow-sm reveal"
+            class="project-card lg:col-span-1 group rounded-2xl border border-mistBorder dark:border-navyBorder bg-white dark:bg-navyCard p-6 flex flex-col justify-between hover:border-accent-600/60 transition-all shadow-sm reveal"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider font-semibold">
+                <span class="font-mono text-xs text-accent-600 uppercase tracking-wider font-semibold">
                   Distributed Systems // Resilience
                 </span>
                 <button
                   type="button"
                   onclick="openProjectModal('ratelimiter')"
-                  class="p-2 rounded-xl border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 group-hover:text-crimson-600 group-hover:border-crimson-600/50 transition-colors shrink-0"
+                  class="p-2 rounded-xl border border-mistBorder dark:border-navyBorder text-zinc-500 group-hover:text-accent-600 group-hover:border-accent-600/50 transition-colors shrink-0"
                   aria-label="Inspect Distributed Rate Limiter Architecture"
                 >
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1139,7 +1149,7 @@
                 <button
                   type="button"
                   onclick="openProjectModal('ratelimiter')"
-                  class="inline-flex items-center gap-1.5 font-mono text-xs text-crimson-600 hover:underline font-medium"
+                  class="inline-flex items-center gap-1.5 font-mono text-xs text-accent-600 hover:underline font-medium"
                 >
                   <span>Inspect Architecture</span>
                   <span>→</span>
@@ -1151,17 +1161,17 @@
           <!-- Card 5 (Row 3, Col 1): InfiniBand Cluster Telemetry & Health Monitor -->
           <article
             data-category="infrastructure"
-            class="project-card lg:col-span-1 group rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark p-6 flex flex-col justify-between hover:border-crimson-600/60 transition-all shadow-sm reveal"
+            class="project-card lg:col-span-1 group rounded-2xl border border-mistBorder dark:border-navyBorder bg-white dark:bg-navyCard p-6 flex flex-col justify-between hover:border-accent-600/60 transition-all shadow-sm reveal"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider font-semibold">
+                <span class="font-mono text-xs text-accent-600 uppercase tracking-wider font-semibold">
                   Infrastructure // AI &amp; HPC
                 </span>
                 <button
                   type="button"
                   onclick="openProjectModal('telemetry')"
-                  class="p-2 rounded-xl border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 group-hover:text-crimson-600 group-hover:border-crimson-600/50 transition-colors shrink-0"
+                  class="p-2 rounded-xl border border-mistBorder dark:border-navyBorder text-zinc-500 group-hover:text-accent-600 group-hover:border-accent-600/50 transition-colors shrink-0"
                   aria-label="Inspect InfiniBand Telemetry Flow"
                 >
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1197,7 +1207,7 @@
                 <button
                   type="button"
                   onclick="openProjectModal('telemetry')"
-                  class="inline-flex items-center gap-1.5 font-mono text-xs text-crimson-600 hover:underline font-medium"
+                  class="inline-flex items-center gap-1.5 font-mono text-xs text-accent-600 hover:underline font-medium"
                 >
                   <span>Inspect Telemetry Flow</span>
                   <span>→</span>
@@ -1209,11 +1219,11 @@
           <!-- Card 6 (Row 3, Cols 2-3): DevBench -->
           <article
             data-category="infrastructure"
-            class="project-card md:col-span-2 lg:col-span-2 group rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark p-6 flex flex-col justify-between hover:border-crimson-600/60 transition-all shadow-sm reveal"
+            class="project-card md:col-span-2 lg:col-span-2 group rounded-2xl border border-mistBorder dark:border-navyBorder bg-white dark:bg-navyCard p-6 flex flex-col justify-between hover:border-accent-600/60 transition-all shadow-sm reveal"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider font-semibold">
+                <span class="font-mono text-xs text-accent-600 uppercase tracking-wider font-semibold">
                   Developer Tools // Live Site
                 </span>
                 <a
@@ -1221,7 +1231,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   title="Visit devbench.cv"
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[11px] border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300 hover:border-crimson-600 hover:text-crimson-600 transition-colors shrink-0"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[11px] border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300 hover:border-accent-600 hover:text-accent-600 transition-colors shrink-0"
                 >
                   <span>devbench.cv</span>
                   <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1243,7 +1253,7 @@
 
             <div class="space-y-4">
               <div class="flex flex-wrap gap-1.5">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-crimson-600/10 text-crimson-600 font-medium">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-accent-600/10 text-accent-600 font-medium">
                   Tool Comparisons
                 </span>
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300">
@@ -1259,7 +1269,7 @@
                   href="https://devbench.cv"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 font-mono text-xs text-crimson-600 hover:underline font-medium"
+                  class="inline-flex items-center gap-1.5 font-mono text-xs text-accent-600 hover:underline font-medium"
                 >
                   <span>Visit devbench.cv</span>
                   <span>→</span>
@@ -1287,12 +1297,12 @@
     <!-- ==================== 4. STACK & CORE COMPETENCIES ==================== -->
     <section
       id="stack"
-      class="border-t border-studioBorderLight dark:border-studioBorderDark py-20 md:py-24"
+      class="border-t border-mistBorder dark:border-navyBorder py-24 md:py-32"
     >
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
           <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-crimson-600 block mb-2">
+            <span class="font-mono text-xs uppercase tracking-widest text-accent-600 block mb-2">
               03 // Technical Matrix
             </span>
             <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-zinc-950 dark:text-white">
@@ -1307,10 +1317,10 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Pillar 1: Distributed Systems & Architecture -->
           <div
-            class="p-6 sm:p-7 rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white/90 dark:bg-studioCardDark space-y-4 reveal"
+            class="p-6 sm:p-7 rounded-2xl border border-mistBorder dark:border-navyBorder bg-white/90 dark:bg-navyCard space-y-4 reveal"
           >
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-crimson-600/10 text-crimson-600 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-accent-600/10 text-accent-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="16" y="16" width="6" height="6" rx="1"></rect>
                   <rect x="2" y="16" width="6" height="6" rx="1"></rect>
@@ -1327,22 +1337,22 @@
               Designing fault-tolerant control planes, active-active multi-region failover, and deterministic state replication under enterprise SLAs.
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Multi-Region Failover
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Quorum Replication
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Distributed Rate Limiting
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Cache Stampede Mitigation
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Change Data Capture (CDC)
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Consensus Protocols
               </span>
             </div>
@@ -1350,10 +1360,10 @@
 
           <!-- Pillar 2: Cloud & AI Infrastructure -->
           <div
-            class="p-6 sm:p-7 rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white/90 dark:bg-studioCardDark space-y-4 reveal"
+            class="p-6 sm:p-7 rounded-2xl border border-mistBorder dark:border-navyBorder bg-white/90 dark:bg-navyCard space-y-4 reveal"
           >
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-crimson-600/10 text-crimson-600 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-accent-600/10 text-accent-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
                 </svg>
@@ -1366,22 +1376,22 @@
               Multi-substrate cloud scaling, high-bandwidth cluster interconnects, and GPU/HPC fabric diagnostics.
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-crimson-600/40 text-zinc-900 dark:text-zinc-100">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-accent-600/40 text-zinc-900 dark:text-zinc-100">
                 GCP (Google Cloud)
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-crimson-600/40 text-zinc-900 dark:text-zinc-100">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-accent-600/40 text-zinc-900 dark:text-zinc-100">
                 Multi-Substrate Architecture
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 InfiniBand
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 RDMA / RoCE
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 HPC / GPU Clusters
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Kubernetes &amp; Docker
               </span>
             </div>
@@ -1389,10 +1399,10 @@
 
           <!-- Pillar 3: AI Tooling & MCP Protocols -->
           <div
-            class="p-6 sm:p-7 rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white/90 dark:bg-studioCardDark space-y-4 reveal"
+            class="p-6 sm:p-7 rounded-2xl border border-mistBorder dark:border-navyBorder bg-white/90 dark:bg-navyCard space-y-4 reveal"
           >
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-crimson-600/10 text-crimson-600 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-accent-600/10 text-accent-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 22v-5"></path>
                   <path d="M9 8V2"></path>
@@ -1408,22 +1418,22 @@
               Building structured Model Context Protocol servers and agentic toolchains that connect LLMs safely to live telemetry engines.
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Model Context Protocol (MCP)
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Azure Kusto / KQL
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 JSON-RPC Tool Calling
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Agentic Workflows
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 CLI Agents
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Structured Telemetry
               </span>
             </div>
@@ -1431,10 +1441,10 @@
 
           <!-- Pillar 4: Languages & Data Engines -->
           <div
-            class="p-6 sm:p-7 rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-white/90 dark:bg-studioCardDark space-y-4 reveal"
+            class="p-6 sm:p-7 rounded-2xl border border-mistBorder dark:border-navyBorder bg-white/90 dark:bg-navyCard space-y-4 reveal"
           >
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-crimson-600/10 text-crimson-600 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-accent-600/10 text-accent-600 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
                   <path d="M3 5V19A9 3 0 0 0 21 19V5"></path>
@@ -1449,28 +1459,28 @@
               Systems programming languages, desktop runtimes, low-latency caches, streaming logs, and analytical stores.
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Java
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Python
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Go
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Rust &amp; Tauri
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 C++
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Redis &amp; Kafka
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 SQLite &amp; PostgreSQL
               </span>
-              <span class="font-mono text-xs px-3 py-1 rounded-full border border-studioBorderLight dark:border-studioBorderDark text-zinc-700 dark:text-zinc-300">
+              <span class="font-mono text-xs px-3 py-1 rounded-full border border-mistBorder dark:border-navyBorder text-zinc-700 dark:text-zinc-300">
                 Azure Data Explorer
               </span>
             </div>
@@ -1482,14 +1492,14 @@
     <!-- ==================== 5. FOOTER & CONTACT CTA ==================== -->
     <footer
       id="contact"
-      class="border-t border-studioBorderLight dark:border-studioBorderDark bg-white/50 dark:bg-zinc-950/60 py-16 md:py-20"
+      class="border-t border-mistBorder dark:border-navyBorder bg-white/50 dark:bg-zinc-950/60 py-16 md:py-20"
     >
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         <div
-          class="rounded-3xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-studioCardDark p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 reveal"
+          class="rounded-3xl border border-mistBorder dark:border-navyBorder bg-white dark:bg-navyCard p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 reveal"
         >
           <div class="space-y-3 max-w-xl">
-            <span class="font-mono text-xs uppercase tracking-widest text-crimson-600">
+            <span class="font-mono text-xs uppercase tracking-widest text-accent-600">
               04 // Contact
             </span>
             <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-zinc-950 dark:text-white">
@@ -1504,7 +1514,7 @@
             <button
               type="button"
               onclick="openContactDrawer()"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-medium text-sm bg-crimson-600 hover:bg-crimson-700 text-white shadow-lg shadow-crimson-600/20 transition-all"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-medium text-sm bg-accent-600 hover:bg-accent-700 text-white shadow-lg shadow-accent-600/20 transition-all"
             >
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m22 2-7 20-4-9-9-4Z"></path>
@@ -1517,9 +1527,9 @@
               href="https://github.com/ashishroy077"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-medium text-sm border border-studioBorderLight dark:border-studioBorderDark bg-alabaster dark:bg-studioDark text-zinc-900 dark:text-zinc-100 hover:border-crimson-600 transition-all"
+              class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-medium text-sm border border-mistBorder dark:border-navyBorder bg-mist dark:bg-navyDeep text-zinc-900 dark:text-zinc-100 hover:border-accent-600 transition-all"
             >
-              <svg class="w-4 h-4 text-crimson-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg class="w-4 h-4 text-accent-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
               </svg>
               <span>GitHub</span>
@@ -1529,9 +1539,9 @@
               href="https://www.linkedin.com/in/ashish-roy/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-medium text-sm border border-studioBorderLight dark:border-studioBorderDark bg-alabaster dark:bg-studioDark text-zinc-900 dark:text-zinc-100 hover:border-crimson-600 transition-all"
+              class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-medium text-sm border border-mistBorder dark:border-navyBorder bg-mist dark:bg-navyDeep text-zinc-900 dark:text-zinc-100 hover:border-accent-600 transition-all"
             >
-              <svg class="w-4 h-4 text-crimson-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg class="w-4 h-4 text-accent-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"></path>
               </svg>
               <span>LinkedIn</span>
@@ -1541,17 +1551,17 @@
 
         <!-- Bottom Bar -->
         <div
-          class="mt-10 pt-6 border-t border-studioBorderLight dark:border-studioBorderDark flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500"
+          class="mt-10 pt-6 border-t border-mistBorder dark:border-navyBorder flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500"
         >
           <div>
             © <span id="year"></span> Ashish Roy. Engineered in Hyderabad, India.
           </div>
           <div class="flex flex-wrap items-center gap-4">
-            <a href="https://github.com/ashishroy077" target="_blank" rel="noopener noreferrer" class="hover:text-crimson-600 transition-colors">
+            <a href="https://github.com/ashishroy077" target="_blank" rel="noopener noreferrer" class="hover:text-accent-600 transition-colors">
               github.com/ashishroy077
             </a>
             <span>•</span>
-            <a href="https://www.linkedin.com/in/ashish-roy/" target="_blank" rel="noopener noreferrer" class="hover:text-crimson-600 transition-colors">
+            <a href="https://www.linkedin.com/in/ashish-roy/" target="_blank" rel="noopener noreferrer" class="hover:text-accent-600 transition-colors">
               linkedin.com/in/ashish-roy
             </a>
             <span>•</span>
@@ -1566,7 +1576,7 @@
               class="inline-flex items-center opacity-90 hover:opacity-100 transition-opacity"
             >
               <img
-                src="https://hits.sh/ashishroy.cv.svg?style=flat-square&label=VISITORS&color=e11d48&labelColor=16161a"
+                src="https://hits.sh/ashishroy.cv.svg?style=flat-square&label=VISITORS&color=0d9488&labelColor=0a2540"
                 alt="Visitor counter"
                 onerror="document.getElementById('visitor-counter-wrap').classList.add('hidden'); document.getElementById('visitor-counter-sep').classList.add('hidden');"
                 class="h-5 rounded-sm"
@@ -1586,18 +1596,18 @@
     aria-modal="true"
   >
     <div
-      class="relative w-full max-w-2xl rounded-2xl border border-studioBorderLight dark:border-studioBorderDark bg-alabaster dark:bg-studioCardDark p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
+      class="relative w-full max-w-2xl rounded-2xl border border-mistBorder dark:border-navyBorder bg-mist dark:bg-navyCard p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
     >
-      <div class="flex items-start justify-between gap-4 pb-4 border-b border-studioBorderLight dark:border-studioBorderDark">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-mistBorder dark:border-navyBorder">
         <div>
-          <span id="modal-tag" class="font-mono text-xs text-crimson-600 uppercase tracking-wider block mb-1"></span>
+          <span id="modal-tag" class="font-mono text-xs text-accent-600 uppercase tracking-wider block mb-1"></span>
           <h3 id="modal-title" class="font-display font-bold text-2xl text-zinc-950 dark:text-white"></h3>
         </div>
         <button
           type="button"
           onclick="closeProjectModal()"
           aria-label="Close Modal"
-          class="p-2 rounded-xl border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 hover:text-crimson-600 transition-colors"
+          class="p-2 rounded-xl border border-mistBorder dark:border-navyBorder text-zinc-500 hover:text-accent-600 transition-colors"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18"></path>
@@ -1609,7 +1619,7 @@
       <div class="py-5 space-y-5">
         <p id="modal-summary" class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed"></p>
 
-        <div class="rounded-xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-zinc-950/70 p-4">
+        <div class="rounded-xl border border-mistBorder dark:border-navyBorder bg-white dark:bg-zinc-950/70 p-4">
           <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2">
             System Architecture &amp; Pipeline Flow
           </div>
@@ -1627,7 +1637,7 @@
         </div>
       </div>
 
-      <div class="pt-4 border-t border-studioBorderLight dark:border-studioBorderDark flex flex-wrap items-center justify-between gap-3">
+      <div class="pt-4 border-t border-mistBorder dark:border-navyBorder flex flex-wrap items-center justify-between gap-3">
         <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
         <div class="flex flex-wrap items-center gap-2">
           <a
@@ -1635,7 +1645,7 @@
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-xs bg-crimson-600 hover:bg-crimson-700 text-white transition-colors"
+            class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-xs bg-accent-600 hover:bg-accent-700 text-white transition-colors"
           >
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1649,7 +1659,7 @@
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-xs border border-crimson-600/50 text-crimson-600 hover:bg-crimson-600 hover:text-white transition-colors"
+            class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl font-mono text-xs border border-accent-600/50 text-accent-600 hover:bg-accent-600 hover:text-white transition-colors"
           >
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
@@ -1659,7 +1669,7 @@
           <button
             type="button"
             onclick="closeProjectModal()"
-            class="px-4 py-2 rounded-xl font-mono text-xs bg-zinc-900 text-alabaster dark:bg-alabaster dark:text-zinc-900 hover:bg-crimson-600 dark:hover:bg-crimson-600 dark:hover:text-white transition-colors"
+            class="px-4 py-2 rounded-xl font-mono text-xs bg-zinc-900 text-mist dark:bg-mist dark:text-zinc-900 hover:bg-accent-600 dark:hover:bg-accent-600 dark:hover:text-white transition-colors"
           >
             Close
           </button>
@@ -1676,12 +1686,12 @@
     aria-modal="true"
   >
     <div
-      class="relative w-full max-w-md h-full bg-alabaster dark:bg-studioCardDark border-l border-studioBorderLight dark:border-studioBorderDark p-6 sm:p-8 flex flex-col justify-between overflow-y-auto shadow-2xl"
+      class="relative w-full max-w-md h-full bg-mist dark:bg-navyCard border-l border-mistBorder dark:border-navyBorder p-6 sm:p-8 flex flex-col justify-between overflow-y-auto shadow-2xl"
     >
       <div>
-        <div class="flex items-center justify-between pb-5 border-b border-studioBorderLight dark:border-studioBorderDark">
+        <div class="flex items-center justify-between pb-5 border-b border-mistBorder dark:border-navyBorder">
           <div>
-            <span class="font-mono text-xs text-crimson-600 uppercase tracking-wider">Direct Dispatch</span>
+            <span class="font-mono text-xs text-accent-600 uppercase tracking-wider">Direct Dispatch</span>
             <h3 class="font-display font-bold text-2xl text-zinc-950 dark:text-white mt-0.5">
               Send a Message
             </h3>
@@ -1690,7 +1700,7 @@
             type="button"
             onclick="closeContactDrawer()"
             aria-label="Close Contact Drawer"
-            class="p-2 rounded-xl border border-studioBorderLight dark:border-studioBorderDark text-zinc-500 hover:text-crimson-600"
+            class="p-2 rounded-xl border border-mistBorder dark:border-navyBorder text-zinc-500 hover:text-accent-600"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 6 6 18"></path>
@@ -1719,7 +1729,7 @@
               type="text"
               required
               placeholder="Jane Doe"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-zinc-900 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-crimson-600"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-mistBorder dark:border-navyBorder bg-white dark:bg-zinc-900 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-accent-600"
             />
           </div>
 
@@ -1733,7 +1743,7 @@
               type="email"
               required
               placeholder="jane@company.com"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-zinc-900 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-crimson-600"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-mistBorder dark:border-navyBorder bg-white dark:bg-zinc-900 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-accent-600"
             />
           </div>
 
@@ -1744,7 +1754,7 @@
             <select
               id="sender-topic"
               name="topic"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-zinc-900 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-crimson-600"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-mistBorder dark:border-navyBorder bg-white dark:bg-zinc-900 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-accent-600"
             >
               <option>Distributed Systems &amp; Architecture</option>
               <option>AI Infrastructure &amp; Local Workflows</option>
@@ -1763,14 +1773,14 @@
               rows="4"
               required
               placeholder="Write your note here..."
-              class="w-full px-3.5 py-2.5 rounded-xl border border-studioBorderLight dark:border-studioBorderDark bg-white dark:bg-zinc-900 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-crimson-600"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-mistBorder dark:border-navyBorder bg-white dark:bg-zinc-900 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-accent-600"
             ></textarea>
           </div>
 
           <button
             id="contact-submit-btn"
             type="submit"
-            class="w-full py-3 rounded-xl font-medium text-sm bg-crimson-600 hover:bg-crimson-700 text-white shadow-lg shadow-crimson-600/20 transition-all flex items-center justify-center gap-2"
+            class="w-full py-3 rounded-xl font-medium text-sm bg-accent-600 hover:bg-accent-700 text-white shadow-lg shadow-accent-600/20 transition-all flex items-center justify-center gap-2"
           >
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m22 2-7 20-4-9-9-4Z"></path>
@@ -1800,7 +1810,7 @@
         <!-- Error Banner (Hidden by default) -->
         <div
           id="contact-error"
-          class="hidden mt-6 p-4 rounded-xl border border-crimson-600/30 bg-crimson-600/10 text-crimson-700 dark:text-crimson-300 text-xs font-mono space-y-2"
+          class="hidden mt-6 p-4 rounded-xl border border-accent-600/30 bg-accent-600/10 text-accent-700 dark:text-accent-300 text-xs font-mono space-y-2"
         >
           <div class="font-semibold flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1823,13 +1833,13 @@
         </div>
       </div>
 
-      <div class="pt-6 border-t border-studioBorderLight dark:border-studioBorderDark font-mono text-xs text-zinc-500 flex items-center justify-between">
+      <div class="pt-6 border-t border-mistBorder dark:border-navyBorder font-mono text-xs text-zinc-500 flex items-center justify-between">
         <span>HYD • IST (UTC+5:30)</span>
         <a
           href="https://www.linkedin.com/in/ashish-roy/"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-crimson-600 hover:underline inline-flex items-center gap-1"
+          class="text-accent-600 hover:underline inline-flex items-center gap-1"
         >
           <span>LinkedIn</span>
           <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1845,9 +1855,9 @@
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div
     id="toast"
-    class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-xl border border-studioBorderLight dark:border-studioBorderDark bg-zinc-900 text-alabaster dark:bg-alabaster dark:text-zinc-900 font-mono text-xs shadow-xl"
+    class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-xl border border-mistBorder dark:border-navyBorder bg-zinc-900 text-mist dark:bg-mist dark:text-zinc-900 font-mono text-xs shadow-xl"
   >
-    <span class="w-2 h-2 rounded-full bg-crimson-600"></span>
+    <span class="w-2 h-2 rounded-full bg-accent-600"></span>
     <span id="toast-message">Copied to clipboard</span>
   </div>
 
@@ -1860,13 +1870,13 @@
       setupScrollReveal();
     });
 
-    // 1. Studio Theme Toggle (Dark Mode default <-> Warm Alabaster Light Mode)
+    // 1. Colour Theme Toggle (Dark Mode default <-> Calm Mist Light Mode)
     const themeToggleBtn = document.getElementById('theme-toggle');
     themeToggleBtn.addEventListener('click', () => {
       const html = document.documentElement;
       html.classList.toggle('dark');
       const isDark = html.classList.contains('dark');
-      showToast(isDark ? 'Studio Dark Mode (#0D0D0F)' : 'Warm Alabaster Mode (#FAF9F6)');
+      showToast(isDark ? 'Deep Navy Mode (#071A2E)' : 'Calm Mist Mode (#F3F7FA)');
     });
 
     // 2. Mobile Navigation Menu
@@ -1883,7 +1893,7 @@
     const terminalPayloads = {
       whoami: `
         <div class="space-y-2.5">
-          <div class="text-crimson-600 font-semibold">$ whoami --verbose</div>
+          <div class="text-accent-600 font-semibold">$ whoami --verbose</div>
           <div class="grid grid-cols-[95px_1fr] gap-y-1.5 text-xs">
             <span class="text-zinc-500">identity:</span>
             <span class="font-semibold">Ashish Roy (@ashishroy077)</span>
@@ -1900,12 +1910,12 @@
           </div>
         </div>
         <div class="pt-3 text-xs text-zinc-500">
-          > Multi-substrate control plane &amp; distributed consensus active<span class="cursor-blink text-crimson-600 font-bold">_</span>
+          > Multi-substrate control plane &amp; distributed consensus active<span class="cursor-blink text-accent-600 font-bold">_</span>
         </div>
       `,
       directsync: `
         <div class="space-y-2.5">
-          <div class="text-crimson-600 font-semibold">$ gh release view v1.0.0 --repo ashishroy077/DirectSync</div>
+          <div class="text-accent-600 font-semibold">$ gh release view v1.0.0 --repo ashishroy077/DirectSync</div>
           <div class="space-y-1.5 text-xs">
             <div class="flex justify-between">
               <span class="text-zinc-500">architecture:</span>
@@ -1924,15 +1934,15 @@
           </div>
         </div>
         <div class="pt-3 text-xs flex items-center justify-between">
-          <a href="https://github.com/ashishroy077/DirectSync" target="_blank" rel="noopener noreferrer" class="text-crimson-600 hover:underline">
+          <a href="https://github.com/ashishroy077/DirectSync" target="_blank" rel="noopener noreferrer" class="text-accent-600 hover:underline">
             github.com/ashishroy077/DirectSync ↗
           </a>
-          <span class="cursor-blink text-crimson-600 font-bold">_</span>
+          <span class="cursor-blink text-accent-600 font-bold">_</span>
         </div>
       `,
       mcp: `
         <div class="space-y-2.5">
-          <div class="text-crimson-600 font-semibold">$ gh repo view ashishroy077/mcp-kusto</div>
+          <div class="text-accent-600 font-semibold">$ gh repo view ashishroy077/mcp-kusto</div>
           <div class="space-y-1.5 text-xs">
             <div class="flex justify-between">
               <span class="text-zinc-500">transport:</span>
@@ -1951,15 +1961,15 @@
           </div>
         </div>
         <div class="pt-3 text-xs flex items-center justify-between">
-          <a href="https://github.com/ashishroy077/mcp-kusto" target="_blank" rel="noopener noreferrer" class="text-crimson-600 hover:underline">
+          <a href="https://github.com/ashishroy077/mcp-kusto" target="_blank" rel="noopener noreferrer" class="text-accent-600 hover:underline">
             github.com/ashishroy077/mcp-kusto ↗
           </a>
-          <span class="cursor-blink text-crimson-600 font-bold">_</span>
+          <span class="cursor-blink text-accent-600 font-bold">_</span>
         </div>
       `,
       stack: `
         <div class="space-y-2.5">
-          <div class="text-crimson-600 font-semibold">$ stack --list --core</div>
+          <div class="text-accent-600 font-semibold">$ stack --list --core</div>
           <div class="space-y-2 text-xs">
             <div>
               <span class="text-emerald-600 dark:text-emerald-400">[ai-mcp]</span>
@@ -1980,21 +1990,21 @@
           </div>
         </div>
         <div class="pt-3 text-xs text-zinc-500">
-          > 4 domains loaded • 0 unresolved dependencies<span class="cursor-blink text-crimson-600 font-bold">_</span>
+          > 4 domains loaded • 0 unresolved dependencies<span class="cursor-blink text-accent-600 font-bold">_</span>
         </div>
       `,
       principles: `
         <div class="space-y-2.5">
-          <div class="text-crimson-600 font-semibold">$ cat principles.md</div>
+          <div class="text-accent-600 font-semibold">$ cat principles.md</div>
           <div class="space-y-1.5 text-xs">
-            <div><span class="text-crimson-600 font-bold">01.</span> Design for partial failure; assume partitions are routine.</div>
-            <div><span class="text-crimson-600 font-bold">02.</span> Measure tail latency (p99/p999) before optimizing averages.</div>
-            <div><span class="text-crimson-600 font-bold">03.</span> Keep control planes simple and data planes deterministic.</div>
-            <div><span class="text-crimson-600 font-bold">04.</span> Own user data locally with zero unnecessary cloud hops.</div>
+            <div><span class="text-accent-600 font-bold">01.</span> Design for partial failure; assume partitions are routine.</div>
+            <div><span class="text-accent-600 font-bold">02.</span> Measure tail latency (p99/p999) before optimizing averages.</div>
+            <div><span class="text-accent-600 font-bold">03.</span> Keep control planes simple and data planes deterministic.</div>
+            <div><span class="text-accent-600 font-bold">04.</span> Own user data locally with zero unnecessary cloud hops.</div>
           </div>
         </div>
         <div class="pt-3 text-xs text-zinc-500">
-          > EOF • 4 axioms verified<span class="cursor-blink text-crimson-600 font-bold">_</span>
+          > EOF • 4 axioms verified<span class="cursor-blink text-accent-600 font-bold">_</span>
         </div>
       `,
     };
@@ -2005,7 +2015,7 @@
 
       document.querySelectorAll('.term-tab').forEach((btn) => {
         if (btn.dataset.cmd === cmd) {
-          btn.className = 'term-tab px-2.5 py-1 rounded-lg font-mono text-xs transition-all bg-crimson-600 text-white';
+          btn.className = 'term-tab px-2.5 py-1 rounded-lg font-mono text-xs transition-all bg-accent-600 text-white';
         } else {
           btn.className =
             'term-tab px-2.5 py-1 rounded-lg font-mono text-xs transition-all text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800/70';
@@ -2027,10 +2037,10 @@
       document.querySelectorAll('.proj-filter-btn').forEach((btn) => {
         if (btn.dataset.filter === category) {
           btn.className =
-            'proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs bg-zinc-900 text-alabaster dark:bg-alabaster dark:text-zinc-900 transition-all';
+            'proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs bg-zinc-900 text-mist dark:bg-mist dark:text-zinc-900 transition-all';
         } else {
           btn.className =
-            'proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs border border-studioBorderLight dark:border-studioBorderDark text-zinc-600 dark:text-zinc-400 hover:border-crimson-600/60 transition-all';
+            'proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs border border-mistBorder dark:border-navyBorder text-zinc-600 dark:text-zinc-400 hover:border-accent-600/60 transition-all';
         }
       });
     }
@@ -2167,7 +2177,7 @@
       highlightsEl.innerHTML = data.highlights
         .map(
           (item) =>
-            `<li class="flex items-start gap-2"><span class="text-crimson-600 font-mono mt-0.5">▹</span><span>${item}</span></li>`
+            `<li class="flex items-start gap-2"><span class="text-accent-600 font-mono mt-0.5">▹</span><span>${item}</span></li>`
         )
         .join('');
 
