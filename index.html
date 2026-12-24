@@ -107,11 +107,11 @@
       animation: blink 0.9s step-end infinite;
     }
     .term-line {
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.22s ease, transform 0.22s ease;
     }
     .term-pending {
       opacity: 0;
-      transform: translateY(4px);
+      transform: translateY(6px);
     }
     @media (prefers-reduced-motion: reduce) {
       .cursor-blink,
@@ -2010,18 +2010,19 @@
       `,
     };
 
-    // Typewriter terminal: command types out, output lines stream in,
-    // then it gently auto-cycles until the visitor clicks a command.
+    // Typewriter terminal: command types out, output lines stream in one
+    // by one, then it auto-rotates through all five commands in sequence
+    // (whoami → directsync → mcp → stack → principles → whoami …).
+    // Clicking a command jumps to it; rotation then resumes from there.
+    // Hovering/focusing the terminal pauses rotation while reading.
     const terminalOrder = ['whoami', 'directsync', 'mcp', 'stack', 'principles'];
     const terminalReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let terminalRunId = 0;
     let terminalAutoTimer = null;
-    let terminalManual = false;
     let terminalPaused = false;
 
     function scheduleTerminalAuto(cmd) {
       window.clearTimeout(terminalAutoTimer);
-      if (terminalManual || terminalReducedMotion.matches) return;
       terminalAutoTimer = window.setTimeout(() => {
         if (terminalPaused || document.hidden) {
           scheduleTerminalAuto(cmd);
@@ -2034,10 +2035,7 @@
 
     function runTerminalCmd(cmd, manual = false) {
       if (!terminalPayloads[cmd]) cmd = 'whoami';
-      if (manual) {
-        terminalManual = true;
-        window.clearTimeout(terminalAutoTimer);
-      }
+      if (manual) window.clearTimeout(terminalAutoTimer);
       const runId = ++terminalRunId;
       const outputEl = document.getElementById('terminal-output');
       outputEl.innerHTML = terminalPayloads[cmd];
@@ -2056,7 +2054,9 @@
       const commandEl = mainEl && mainEl.children[0];
       const contentEl = mainEl && mainEl.children[1];
       if (terminalReducedMotion.matches || !commandEl || !contentEl) {
+        // No typing/streaming animation, but rotation still advances.
         outputEl.removeAttribute('aria-busy');
+        scheduleTerminalAuto(cmd);
         return;
       }
 
@@ -2084,19 +2084,35 @@
       const revealLines = () => {
         if (runId !== terminalRunId) return;
         caret.remove();
+        // Group lines into reveal steps: whoami rows are label/value span
+        // pairs, so each pair counts as one line; the footer is the last line.
+        const steps = [];
         lines.forEach((line, i) => {
-          // whoami rows are label/value span pairs — reveal each pair together.
-          const step = isGrid && line !== footerEl ? Math.floor(i / 2) : i;
-          window.setTimeout(() => {
-            if (runId === terminalRunId) line.classList.remove('term-pending');
-          }, step * 90);
+          const step =
+            line === footerEl
+              ? isGrid
+                ? Math.ceil((lines.length - 1) / 2)
+                : lines.length - 1
+              : isGrid
+                ? Math.floor(i / 2)
+                : i;
+          if (!steps[step]) steps[step] = [];
+          steps[step].push(line);
         });
-        const totalSteps = isGrid ? Math.ceil((lines.length - 1) / 2) + 1 : lines.length;
-        window.setTimeout(() => {
+        // Reveal strictly one line at a time, each landing before the next.
+        const LINE_DELAY = 320;
+        let stepIndex = 0;
+        const revealNextLine = () => {
           if (runId !== terminalRunId) return;
-          outputEl.removeAttribute('aria-busy');
-          scheduleTerminalAuto(cmd);
-        }, totalSteps * 90 + 350);
+          if (stepIndex < steps.length) {
+            steps[stepIndex++].forEach((line) => line.classList.remove('term-pending'));
+            window.setTimeout(revealNextLine, LINE_DELAY);
+          } else {
+            outputEl.removeAttribute('aria-busy');
+            scheduleTerminalAuto(cmd);
+          }
+        };
+        window.setTimeout(revealNextLine, 180);
       };
 
       const typeNext = () => {
